@@ -207,7 +207,26 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
  .track .hint{font-size:.74rem}
 }
 .menu button{display:block;width:100%;text-align:left;padding:8px 10px;border:0;border-radius:4px;background:none;color:#111;font-size:.9rem}
-.menu button:hover{background:#eee}
+ .menu button:hover{background:#eee}
+@media(max-width:700px){
+ .pills{display:none}
+ .menu{width:min(92vw,340px);max-height:70vh;overflow-y:auto;right:0;top:calc(100% + 10px);padding:10px}
+ .menu-genres{display:block;border-top:1px solid #ddd;margin-top:6px;padding-top:8px}
+ .menu-genres strong{display:block;padding:6px 10px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#666}
+ .menu-genres .genre-links{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+ .menu-genres a{display:block;padding:9px 10px;border-radius:5px;font-weight:600;font-size:.9rem}
+ .menu-genres a.on{background:#111;color:#fff}
+ .nav{gap:10px 9px;padding:11px 12px}
+ .logo-img{width:min(160px,40vw);height:auto}
+ .search{height:42px;min-height:42px;border-width:2px}
+ .search input{padding:8px 9px;font-size:.9rem}
+ .search button{padding:7px 10px;font-size:1rem}
+ .links>a{font-size:.85rem;padding:5px 2px}
+ .more>button{font-size:.86rem;padding:7px 6px}
+ .user{gap:9px;padding:2px}
+ .bell{font-size:1.12rem!important;padding:4px!important;min-width:34px;min-height:34px}
+ .dot{width:32px;height:32px}
+}
 .vm.fm{grid-template-columns:1fr;width:min(640px,100%)}
 .fm h3{font:800 1.3rem Archivo,sans-serif;margin:0 0 14px}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
@@ -483,7 +502,7 @@ img,a{-webkit-user-drag:none}
  <nav class="links" aria-label="Principal">
   <a href="#artistas">Artistas</a><a href="#musicas">Músicas</a><a href="#videos">Vídeos</a>
   <div class="more"><button id="mb" aria-expanded="false">Ver Mais &#9662;</button>
-   <div class="menu" id="mn"><button data-f="song">Adicionar música</button><button data-f="album">Adicionar álbum</button><a href="#sobre">Sobre o Aio Music</a></div></div>
+   <div class="menu" id="mn"><button data-f="song">Adicionar música</button><button data-f="album">Adicionar álbum</button><a href="#sobre">Sobre o Aio Music</a><div class="menu-genres"><strong>Estilos de música</strong><div class="genre-links" id="genreMenu"></div></div></div></div>
   <div class="user"><div class="bellwrap"><button class="bell" id="bb" aria-label="Notificações" aria-expanded="false">&#128276;<b class="nb" id="nb"></b></button><div class="nt" id="nt" role="region" aria-label="Notificações"></div></div><div class="avwrap"><button class="dot" id="av" aria-label="Entrar" aria-expanded="false"></button><div class="nt um" id="um"></div></div></div>
  </nav>
 </header>
@@ -845,7 +864,7 @@ function cgrid(cards,emp){return cards.length?'<div class="fcards">'+cards.join(
 function adminPage(){var u=cu(),adm=isAdm(u),emp=!adm&&!!fcu(),fe=fcu();
  if(!u&&!fe)return '<section class="ph"><div><h1>Área administrativa</h1><p>Entra com uma conta de administrador ou de funcionário para continuar.</p><p><button class="newp" data-auth="in">Entrar</button></p></div></section>';
  if(!adm&&!emp)return '<section class="ph"><div><h1>Acesso restrito</h1><p>Esta conta não tem permissão para esta área.</p></div></section>';
- var tabs=adm?[["res","Resumo"],["mus","Músicas e álbuns"],["art","Artistas"],["vid","Vídeos"],["usr","Utilizadores"],["fun","Funcionários"],["pub","Publicações"],["msg","Mensagem"]]:[["mus","Músicas e álbuns"],["vid","Vídeos"],["pub","Publicações"],["msg","Mensagem"]];
+ var tabs=adm?[["res","Resumo"],["mus","Músicas e álbuns"],["art","Artistas"],["vid","Vídeos"],["usr","Utilizadores"],["fun","Funcionários"],["pub","Publicações"],["msg","Mensagem"]]:[["res","Resumo"],["mus","Músicas e álbuns"],["vid","Vídeos"],["pub","Publicações"],["msg","Mensagem"]];
  if(!tabs.some(function(t){return t[0]===atab}))atab=tabs[0][0];
  var tb='<div class="ptabs">'+tabs.map(function(t){return '<button class="ptab'+(atab===t[0]?' on':'')+'" data-adm="tab" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>';
  var f=q.value.trim().toLowerCase(),body="";
@@ -1019,7 +1038,7 @@ function render(){
  var h=(location.hash||"#").slice(1);if(h==="perfil"||h.charAt(0)==="@"){var pu=cu();if(pu&&pu.u&&h!=="@"+pu.u){try{history.replaceState(null,"","#@"+pu.u)}catch(x){}h="@"+pu.u}}
  var g=gi(h),html="";
  document.body.setAttribute("data-g",g?g.id:"home");
- pills.innerHTML=pillsHtml(g?g.id:"");
+ pills.innerHTML=pillsHtml(g?g.id:"");var gm=document.getElementById("genreMenu");if(gm)gm.innerHTML=G.map(function(x){return '<a class="'+(g&&g.id===x.id?'on':'')+'" href="#'+x.id+'">'+x.n+' '+x.i+'</a>'}).join("");
  if(g){document.title=g.n+" – Aio Music";
   var L=T.filter(function(x){return x.g===g.id});
   html='<section class="banner" style="background:linear-gradient(135deg,'+g.c[0]+','+g.c[1]+')"><h1>'+g.n+'</h1><p>'+genrePhrase(g.id)+'</p></section><h2>Artistas</h2>'+artists(L)+'<h2>Músicas</h2>'+tracks(L);
