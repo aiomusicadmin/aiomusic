@@ -62,6 +62,9 @@ h2{font:800 1.4rem Archivo,sans-serif;margin:34px 0 14px}
 .genres{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
 .gcard{border-radius:12px;padding:20px 16px;color:#fff;font-weight:800;min-height:110px;display:flex;flex-direction:column;justify-content:space-between}
 .gcard small{font-weight:400;opacity:.9}
+.phs{display:grid}
+.phs .gph{grid-area:1/1;visibility:hidden}
+.phs .gph.on{visibility:visible}
 .tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 a,button{transition:color .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease,filter .2s ease}
 a:not(.logo):hover,button:hover:not(:disabled){transform:translateY(-2px)}
@@ -616,8 +619,10 @@ var PHRASES={
 };
 var copyIndex=0;
 function homePhrase(){return HOME_PHRASES[copyIndex%HOME_PHRASES.length]}
+function genreList(id){var a=PHRASES[id]||[];return a.length?a:[gi(id).d]}
+function phStack(a){return a.map(function(t,i){return '<span class="gph'+(i===copyIndex%a.length?' on':'')+'">'+esc(t)+'</span>'}).join("")}
 function genrePhrase(id){var a=PHRASES[id]||[];return a.length?a[copyIndex%a.length]:gi(id).d}
-function rotatePhrases(){copyIndex++;var h=(location.hash||"#").slice(1),g=gi(h),banner=document.querySelector(".banner p");if(banner)banner.textContent=g?genrePhrase(g.id):homePhrase();document.querySelectorAll("[data-gcopy]").forEach(function(el){el.textContent=genrePhrase(el.getAttribute("data-gcopy"))})}
+function rotatePhrases(){copyIndex++;document.querySelectorAll(".phs").forEach(function(el){var k=el.children.length;for(var i=0;i<k;i++)el.children[i].classList.toggle("on",i===copyIndex%k)})}
 setInterval(rotatePhrases,6000);
 var app=document.getElementById("app"),q=document.getElementById("q"),pills=document.getElementById("pills");
 function gi(id){return G.filter(function(x){return x.id===id})[0]}
@@ -1131,13 +1136,13 @@ function render(){
  pills.innerHTML=pillsHtml(g?g.id:"");var gm=document.querySelector("#genreMenu .genre-links");if(gm)gm.innerHTML=G.map(function(x){return '<a class="'+(g&&g.id===x.id?'on':'')+'" href="#'+x.id+'">'+x.n+' '+x.i+'</a>'}).join("");
  if(g){document.title=g.n+" – Aio Music";
   var L=T.filter(function(x){return x.g===g.id});
-  html='<section class="banner" style="background:linear-gradient(135deg,'+g.c[0]+','+g.c[1]+')"><h1>'+g.n+'</h1><p>'+genrePhrase(g.id)+'</p></section><h2>Artistas</h2>'+artists(L)+'<h2>Músicas</h2>'+tracks(L);
+  html='<section class="banner" style="background:linear-gradient(135deg,'+g.c[0]+','+g.c[1]+')"><h1>'+g.n+'</h1><p class="phs">'+phStack(genreList(g.id))+'</p></section><h2>Artistas</h2>'+artists(L)+'<h2>Músicas</h2>'+tracks(L);
  }else if(h==="artistas"){document.title="Artistas – Aio Music";html='<h2>Artistas</h2>'+admBar("artistas")+artistCards();
  }else if(h==="musicas"){document.title="Músicas – Aio Music";html='<h2>Todas as músicas</h2>'+admBar("musicas")+tracks(T);
  }else if(h==="videos"){document.title="Vídeos – Aio Music";html='<h2>Vídeos</h2>'+admBar("videos")+(VIDS.length?'<div class="vids">'+VIDS.map(function(v){return vidCard(v,0)}).join('')+'</div>':'<p class="empty">Ainda não há vídeos publicados. Aqui vão aparecer os videoclipes dos artistas.</p>');
  }else if(h==="progresso"){document.title="Progresso – Aio Music";html=progressPage();}else if(h==="funcionario"){document.title="Funcionário – Aio Music";html=funcPage();}else if(h==="admin"){document.title="Administração – Aio Music";html=adminPage();if(!isAdm(cu())&&fcu())document.title=empArea()+" – Aio Music";}else if(h==="perfil"||h.charAt(0)==="@"){document.title=(h.charAt(0)==="@"?h+" – Aio Music":"Perfil – Aio Music");html=profilePage();}else if(h==="sobre"){document.title="Sobre – Aio Music";html='<section class="banner"><h1>Sobre o Aio Music</h1><p>O Aio Music é o lugar onde se publica e se descarrega música angolana, por estilo. Cada estilo tem a sua própria página, com os artistas e as músicas que o definem.</p></section>';
  }else{document.title="Aio Music – Música angolana";
-  html='<section class="banner" style="background:#000"><h1>Toda a música angolana, por estilo</h1><p>'+homePhrase()+'</p></section><h2>Estilos</h2><div class="genres">'+G.map(function(x){return '<a class="gcard" href="#'+x.id+'" data-gcopy="'+x.id+'" style="background:linear-gradient(135deg,'+x.c[0]+','+x.c[1]+')"><span>'+x.n+'</span><small>'+esc(genrePhrase(x.id).split(".")[0])+'</small></a>'}).join("")+'</div><h2>Lançamentos</h2>'+tracks(T.filter(function(x,i){return i%4===0}))+'<hr class="bar">'+rankings()+'<hr class="bar">'+topVideos();}
+  html='<section class="banner" style="background:#000"><h1>Toda a música angolana, por estilo</h1><p class="phs">'+phStack(HOME_PHRASES)+'</p></section><h2>Estilos</h2><div class="genres">'+G.map(function(x){return '<a class="gcard" href="#'+x.id+'" style="background:linear-gradient(135deg,'+x.c[0]+','+x.c[1]+')"><span>'+x.n+'</span><small class="phs">'+phStack(genreList(x.id))+'</small></a>'}).join("")+'</div><h2>Lançamentos</h2>'+tracks(T.filter(function(x,i){return i%4===0}))+'<hr class="bar">'+rankings()+'<hr class="bar">'+topVideos();}
  app.innerHTML=html;app.querySelectorAll(".artists").forEach(function(a){var s=a.innerHTML;a.innerHTML='<div class="atrack">'+'<div class="aset">'+s+'</div><div class="aset" aria-hidden="true">'+s+'</div><div class="aset" aria-hidden="true">'+s+'</div></div>'});window.scrollTo(0,0);
 }
 var _render=render;render=function(){_render();try{admFilt()}catch(x){}};
@@ -1192,6 +1197,37 @@ if(window.aioSupabase&&window.aioSupabase.auth)window.aioSupabase.auth.onAuthSta
  ["copy","cut","selectstart","dragstart","contextmenu"].forEach(function(ev){document.addEventListener(ev,function(e){if(!fld(e.target))e.preventDefault()},true)});
  document.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&/^[acx]$/i.test(e.key)&&!fld(e.target))e.preventDefault()},true);
  document.addEventListener("selectionchange",function(){var a=document.activeElement;if(a&&(/^(INPUT|TEXTAREA)$/.test(a.tagName)||a.isContentEditable))return;var sel=window.getSelection();if(sel&&!sel.isCollapsed)sel.removeAllRanges()});
+})();
+</script>
+<script>
+/* Efeito de escrita nas barras de pesquisa: o placeholder aparece letra por letra */
+(function(){
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var ST=new WeakMap(),HOLD_FULL=20,HOLD_EMPTY=4;
+ function tick(){
+  if(document.hidden)return;
+  var list=document.querySelectorAll('input[type="search"]');
+  for(var i=0;i<list.length;i++){
+   var el=list[i],s=ST.get(el);
+   if(!s){
+    var full=el.getAttribute("data-ph")||el.getAttribute("placeholder")||"";
+    if(!full)continue;
+    el.setAttribute("data-ph",full);
+    s={full:full,n:0,dir:1,hold:0};ST.set(el,s);
+   }
+   if(document.activeElement===el||el.value){
+    if(el.getAttribute("placeholder")!==s.full)el.setAttribute("placeholder",s.full);
+    s.n=s.full.length;s.dir=-1;s.hold=HOLD_FULL;
+    continue;
+   }
+   if(s.hold>0){s.hold--;continue}
+   s.n+=s.dir;
+   if(s.n>=s.full.length){s.n=s.full.length;s.dir=-1;s.hold=HOLD_FULL}
+   else if(s.n<=0){s.n=0;s.dir=1;s.hold=HOLD_EMPTY}
+   el.setAttribute("placeholder",s.full.slice(0,s.n)+(s.n<s.full.length?"|":""));
+  }
+ }
+ setInterval(tick,100);
 })();
 </script>
 </body>
