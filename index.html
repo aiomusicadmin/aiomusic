@@ -212,6 +212,13 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
 .menu button{display:block;width:100%;text-align:left;padding:8px 10px;border:0;border-radius:4px;background:none;color:#111;font-size:.9rem}
  .menu button:hover{background:#eee}
 @media(max-width:700px){
+ .nav .mobile-actions{display:flex!important;grid-column:1/-1!important;grid-row:2!important;justify-content:flex-start!important;align-items:center!important;flex-wrap:nowrap!important;gap:6px!important;width:100%!important;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none}
+ .nav .mobile-actions::-webkit-scrollbar{display:none}
+ .nav .mobile-actions>a,.nav .mobile-actions .more>button{flex:0 0 auto;min-height:40px;padding-left:8px;padding-right:8px}
+ .nav .mobile-actions .genre-more{flex:0 0 40px;width:40px}
+ .nav .mobile-actions .genre-toggle{width:40px;height:40px}
+}
+@media(max-width:700px){
  .pills{display:none}
  .menu{width:min(92vw,340px);max-height:70vh;overflow-y:auto;right:0;top:calc(100% + 10px);padding:10px}
  .genre-more{display:block;position:relative;grid-column:1;grid-row:2;justify-self:start}
