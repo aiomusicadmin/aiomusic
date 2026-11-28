@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aio Music – Música angolana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&family=Michroma&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--panel:#f3f3f5;--ink:#111;--muted:#666;--line:#ddd;--red:#e10600;--nav:#000;--accent:#e10600;--accent-ink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101012;--panel:#1b1b1f;--ink:#f4f4f4;--muted:#a0a0a8;--line:#333;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101012;--panel:#1b1b1f;--ink:#f4f4f4;--muted:#a0a0a8;--line:#333;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 Archivo,system-ui,sans-serif}
+body[data-g=kuduro]{--accent:#ff5a00}
+body[data-g=semba]{--accent:#0a8f5b}
+body[data-g=kizomba]{--accent:#d6247a}
+body[data-g=rap]{--accent:#6c3df0}
+body[data-g=varios]{--accent:#0a7bd6}
+body[data-g=gospel]{--accent:#c99700}
+body[data-g=mpa]{--accent:#c2410c}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nav{background:var(--nav);color:#fff;display:flex;align-items:center;gap:18px;padding:12px 20px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.logo{font:400 1.45rem Michroma,"Archivo Black",sans-serif;letter-spacing:.01em;line-height:1}
+.logo-img{display:block;width:149px;height:auto;max-width:100%;object-fit:contain}
+.logo b{color:#000;-webkit-text-stroke:2px var(--red);font-weight:400}
+.search{flex:1 1 220px;max-width:460px;display:flex;background:#fff;border:2px solid var(--red);border-radius:4px}
+.search input{flex:1;border:0;padding:8px 10px;font:inherit;font-size:.9rem;background:transparent;color:#111;min-width:0}
+.search input::placeholder{color:#555}
+.search span{padding:6px 10px;color:#111}.search button{border:0;background:transparent;color:#111;padding:6px 10px;line-height:1}
+.links{display:flex;align-items:center;gap:20px;font-weight:800;font-size:.85rem;margin-left:auto}
+.links a:hover,.links button:hover{color:var(--red)}
+.more{position:relative}
+.more>button{background:none;border:0;font-weight:800;font-size:.85rem;color:#fff}
+.menu{display:none;position:absolute;right:0;top:130%;background:#fff;color:#111;border-radius:6px;min-width:160px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.menu.on{display:block}
+.menu a{display:block;padding:8px 10px;border-radius:4px}
+.menu a:hover{background:#eee}
+.user{display:flex;gap:10px;align-items:center;border:1px solid #444;padding:4px 10px;border-radius:4px}
+.dot{width:22px;height:22px;border-radius:50%;background:conic-gradient(var(--red),#f5a524,#1da1f2,var(--red))}
+.pills{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:22px 0 14px;border-bottom:2px solid var(--ink);width:fit-content;max-width:calc(100% - 32px);margin:0 auto}
+.pill{border:1.5px solid var(--ink);border-radius:6px;padding:5px 10px;font-weight:600;font-size:.9rem;background:var(--bg)}
+.pill:hover,.pill.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.banner{background:var(--accent);color:#fff;border-radius:14px;padding:36px 28px;margin-bottom:28px}
+.banner h1{font:400 clamp(2rem,6vw,3.4rem) "Archivo Black",sans-serif;margin:0 0 8px;line-height:1.05}
+.banner p{margin:0;max-width:52ch;opacity:.95}
+h2{font:800 1.4rem Archivo,sans-serif;margin:34px 0 14px}
+.genres{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.gcard{border-radius:12px;padding:20px 16px;color:#fff;font-weight:800;min-height:110px;display:flex;flex-direction:column;justify-content:space-between}
+.gcard small{font-weight:400;opacity:.9}
+.tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+a,button{transition:color .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease,filter .2s ease}
+a:not(.logo):hover,button:hover:not(:disabled){transform:translateY(-2px)}
+.gcard,.acard,.rcard,.evt,.vid,.artist,.pill,.ptab,.pager button,.ct,.sm,.fw,.rxb,.dl,.newp,.ghostb,.evx{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background-color .2s ease,filter .2s ease}
+.gcard:hover,.acard:hover,.rcard:hover,.evt:hover,.vid:hover,.artist:hover,.pill:hover,.ptab:hover,.pager button:hover:not(:disabled),.ct:hover,.sm:hover,.fw:hover,.rxb:hover,.dl:hover,.newp:hover,.ghostb:hover,.evx:hover{transform:translateY(-4px);box-shadow:0 8px 18px rgba(0,0,0,.14)}
+.gcard:hover,.vid:hover,.artist:hover{filter:saturate(1.12) brightness(1.04)}
+.acard:hover,.rcard:hover,.evt:hover{border-color:var(--accent)}
+.vid .th,.aimg,.artist i{transition:filter .2s ease,transform .2s ease}
+.vid:hover .th,.acard:hover .aimg,.artist:hover i{filter:saturate(1.16) brightness(1.06)}
+.nav a:not(.logo):hover,.menu a:hover,.menu button:hover,.vm-item:hover{box-shadow:0 4px 12px rgba(0,0,0,.12)}
+@media(prefers-reduced-motion:reduce){a,button,.gcard,.acard,.rcard,.evt,.vid,.artist,.pill,.ptab,.pager button,.ct,.sm,.fw,.rxb,.dl,.newp,.ghostb,.evx,.vid .th,.aimg,.artist i{transition:none!important}}
+.track{background:var(--panel);border-radius:12px;overflow:hidden;border:1px solid var(--line);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.track:hover,.track:focus-within{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 10px 24px rgba(0,0,0,.16)}
+.track .cover{transition:filter .2s ease}
+.track:hover .cover,.track:focus-within .cover{filter:saturate(1.15) brightness(1.05)}
+.track .cover img{transition:transform .3s ease}
+.track:hover .cover img,.track:focus-within .cover img{transform:scale(1.06)}
+@media(prefers-reduced-motion:reduce){.track,.track .cover,.track .cover img{transition:none}}
+.cover{height:130px;background:linear-gradient(135deg,var(--c1),var(--c2));display:grid;place-items:center;font:400 2.2rem "Archivo Black",sans-serif;color:rgba(255,255,255,.85)}
+.tinfo{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px}
+.tinfo strong{display:block;font-size:.98rem}
+.tinfo span{color:var(--muted);font-size:.85rem}
+.tbody{padding:14px}
+.tbody h3{font:800 1.05rem Archivo,sans-serif;margin:0 0 12px}
+.tbody .by{color:var(--muted);font-size:.88rem;margin:0 0 10px}
+.cover{position:relative;overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:10px;left:10px;background:#000;color:#fff;font:600 .75rem Archivo,sans-serif;padding:3px 9px;border-radius:20px}
+.meta{display:grid;grid-template-columns:auto 1fr;margin:0 0 12px;font-size:.88rem}
+.meta dt{color:var(--muted);padding:4px 14px 4px 0;border-right:2px solid var(--muted)}
+.meta dd{margin:0;font-weight:600;text-align:left;padding:4px 0 4px 14px}
+.album{cursor:pointer}
+.hint{margin:0 0 12px;font-size:.82rem;color:var(--muted)}
+.tview{display:none;margin:0 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.tview h4{margin:0;padding:8px 12px;font:800 .9rem Archivo,sans-serif;border-bottom:1px solid var(--line)}
+.tview ol{margin:0;padding:8px 12px 8px 32px;font-size:.9rem}
+.tview li{padding:2px 0}
+.flip .tview{display:block}
+.flip .meta,.flip .hint{display:none}
+.prof{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;display:grid;place-items:center;padding:0}
+.prof:hover{background:#000}
+.tracks{scroll-margin-top:90px}
+.pager{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:26px 0 0}
+.pager button{min-width:38px;height:38px;padding:0 12px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);font-weight:600}
+.pager button:hover:not(:disabled),.pager .cur{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pager button:disabled{opacity:.4;cursor:default}
+.bar{border:0;height:2px;width:100vw;margin:44px 0 32px calc(50% - 50vw);background:var(--ink)}
+body{overflow-x:clip}
+.rank-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.rcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.rcard h3{font:800 1.1rem Archivo,sans-serif;margin:0 0 12px}
+.rcard ol{list-style:none;margin:0;padding:0}
+.rcard li{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.rcard li:first-child{border-top:0}
+.pos{width:22px;font:800 1.1rem Archivo,sans-serif;color:var(--red);text-align:center}
+.av{flex:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.av.sq{border-radius:8px}
+.nm{flex:1;font-weight:600;min-width:0}
+.mt{color:var(--muted);font-size:.85rem;text-align:right}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.vid{background:none;border:0;padding:0;text-align:left;display:block}
+.vid .th{position:relative;display:grid;place-items:center;aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,var(--c1),var(--c2));margin-bottom:8px}
+.vid .play{width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;display:grid;place-items:center;font-size:.9rem}
+.vid em{position:absolute;right:8px;bottom:6px;background:rgba(0,0,0,.75);color:#fff;font-style:normal;font-size:.75rem;padding:1px 6px;border-radius:4px}
+.vid .rk{position:absolute;left:8px;top:6px;background:var(--red);color:#fff;font:800 .8rem Archivo,sans-serif;padding:1px 8px;border-radius:4px}
+.vid strong{display:block;font-size:.92rem}
+.vid small{color:var(--muted)}
+.vm-back{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));overflow:auto}
+.vm{position:relative;background:var(--bg);color:var(--ink);border-radius:14px;width:min(1180px,100%);display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;padding:20px;max-height:100%;overflow:auto}
+.vm-x{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:var(--panel);font-size:1rem;z-index:2}
+.vm-screen{aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2));display:grid;place-items:center;color:#fff;text-align:center;padding:10px}
+.vm-screen iframe{width:100%;height:100%;border:0}
+.vm-ph .play{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:rgba(0,0,0,.65);font-size:1.6rem;margin:0 auto 10px}
+.vm-ph p{margin:0;font-weight:600}
+.vm-main h3{font:800 1.3rem Archivo,sans-serif;margin:14px 0 4px}
+.vm-by{color:var(--muted);margin:0}
+.vm-by a{color:var(--red);font-weight:600;text-decoration:underline}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.acard{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.aimg{position:relative;height:190px;background:linear-gradient(135deg,var(--c1),var(--c2));display:grid;place-items:center;font:400 3.2rem "Archivo Black",sans-serif;color:rgba(255,255,255,.85);overflow:hidden}
+.aimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.adesc{color:var(--muted);font-size:.9rem;margin:0 0 8px}
+.acard .mt{text-align:left;margin:0 0 4px;font-weight:600}
+.cts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.ct{border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);padding:7px;font-weight:600;font-size:.82rem}
+.ct:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.agrid{scroll-margin-top:90px}
+.vm-list{max-height:72vh;overflow:auto}
+.vm-list h4{margin:0 36px 10px 0;font:800 1rem Archivo,sans-serif}
+.vm-note{font-size:.82rem;color:var(--muted);margin:0 0 10px}
+.vm-item{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:6px;align-items:center}
+.vm-item:hover{background:var(--panel)}
+.vm-item.on{background:var(--panel);outline:2px solid var(--red)}
+.vm-item .tn{flex:none;width:96px;aspect-ratio:16/9;border-radius:6px;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.vm-item strong{display:block;font-size:.88rem}
+.vm-item small{color:var(--muted)}
+@media(max-width:860px){.vm{grid-template-columns:1fr}.vm-list{max-height:none}}
+.tl{background:var(--bg);border:1px solid var(--line);border-radius:8px;margin:0 0 12px;font-size:.88rem}
+.tl summary{cursor:pointer;padding:8px 10px;font-weight:600}
+.tl ol{margin:0;padding:0 10px 10px 30px;color:var(--muted)}
+.dl{width:100%;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);font:800 .95rem Archivo,sans-serif;padding:11px}
+.dl:hover{filter:brightness(1.08)}
+.at{width:100%;border-collapse:collapse;font-size:.9rem}.at th,.at td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.at th{font:800 .8rem Archivo,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.atw{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.ast{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}.ast div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.ast b{display:block;font:800 1.8rem Archivo,sans-serif}.ast span{color:var(--muted);font-size:.85rem}
+.rx{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}.rxb{border:1.5px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);padding:3px 10px;font-size:.9rem}.rxb.on{border-color:var(--red);background:rgba(214,36,36,.1)}.rxb span{font-weight:700;font-size:.8rem;margin-left:2px}
+.lockbox{border:1.5px dashed var(--line);border-radius:12px;padding:14px;background:var(--panel);margin:12px 0}.lockbox p{margin:0}.pbar{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:10px}.pbar i{display:block;height:100%;background:var(--red)}
+.rxb.neg.on{border-color:#555;background:rgba(0,0,0,.1)}.split{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--line);margin:8px 0}.split i{display:block;height:100%}.rxc{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.rxc span{border:1.5px solid var(--line);border-radius:20px;padding:3px 12px;font-size:.9rem;background:var(--panel)}.cell{min-width:140px}.cell small{color:var(--muted)}
+.vwrap{min-width:0}
+.sm{border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);padding:4px 10px;font-weight:600;font-size:.82rem;margin-right:6px}.sm.del{color:var(--red);border-color:var(--red)}
+.admh{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0 2px}.admh h1{margin:0;font-size:1.6rem}.admtag{background:#000;color:#fff;border-radius:20px;padding:3px 10px;font:600 .75rem Archivo,sans-serif}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#000;color:#fff;padding:10px 16px;border-radius:8px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.artists{overflow:hidden;padding-bottom:6px}
+.atrack{display:flex;width:max-content;animation:aslide 32s linear infinite}
+.aset{display:flex;gap:18px;padding-right:18px}
+.artists:hover .atrack,.artists:focus-within .atrack{animation-play-state:paused}
+@keyframes aslide{to{transform:translateX(-33.3333%)}}
+@media(prefers-reduced-motion:reduce){.artists{overflow-x:auto}.atrack{animation:none}}
+.artist{flex:none;text-align:center;width:96px;font-size:.88rem;font-weight:600}
+.artist i{display:block;width:84px;height:84px;margin:0 auto 6px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.empty{color:var(--muted);padding:20px 0}
+.note{color:var(--muted);font-size:.9rem;margin-top:30px}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--muted);font-size:.9rem}
+@media(max-width:700px){
+ .nav{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:9px 8px;padding:9px 12px}
+ .logo{grid-column:1;grid-row:1;font-size:1rem;line-height:1}
+ .logo-img{width:92px;height:auto}
+ .search{grid-column:2 / 4;grid-row:1;width:100%;max-width:none;min-width:0}
+ .search input{padding:6px 7px;font-size:.78rem}
+ .search span,.search button{padding:4px 7px;font-size:.85rem}
+ .links{display:contents;font-size:.76rem}
+ .links>a{grid-row:2;white-space:nowrap;text-align:center}
+ .links>a:nth-child(1){grid-column:1}
+ .links>a:nth-child(2){grid-column:2}
+ .links>a:nth-child(3){grid-column:3}
+ .more{grid-column:4;grid-row:2;justify-self:end}
+ .more>button{font-size:.76rem}
+ .user{grid-column:4;grid-row:1;gap:5px;border:0;padding:0;justify-self:end}
+ .bell{font-size:.9rem;padding:0}
+ .dot{width:25px;height:25px}
+ .tracks{grid-template-columns:1fr;gap:10px}
+ .track{display:grid;grid-template-columns:minmax(112px,40%) minmax(0,1fr);align-items:stretch}
+ .track .cover{height:100%;min-height:172px;border-radius:0}
+ .track .tbody{padding:11px 10px}
+ .track .tbody h3{font-size:.94rem;line-height:1.2;margin-bottom:9px}
+ .track .meta{font-size:.76rem;grid-template-columns:auto 1fr;margin-bottom:8px}
+ .track .meta dt{padding:3px 8px 3px 0;border-right:1px solid var(--muted)}
+ .track .meta dd{padding:3px 0 3px 8px;overflow-wrap:anywhere}
+ .track .dl{padding:8px 6px;font-size:.82rem}
+ .track .hint{font-size:.74rem}
+}
+.menu button{display:block;width:100%;text-align:left;padding:8px 10px;border:0;border-radius:4px;background:none;color:#111;font-size:.9rem}
+.menu button:hover{background:#eee}
+.vm.fm{grid-template-columns:1fr;width:min(640px,100%)}
+.fm h3{font:800 1.3rem Archivo,sans-serif;margin:0 0 14px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.fgrid label{display:block;font-size:.85rem;font-weight:600}
+.fgrid .full{grid-column:1/-1}
+.fgrid span{display:block;margin-bottom:4px;color:var(--muted)}
+.fgrid input,.fgrid select,.fgrid textarea{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:.92rem}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+a.dot{display:block}
+.bellwrap{position:relative}
+.bell{position:relative;background:none;border:0;color:#f5a524;font-size:1rem;padding:0 2px}
+.nb{position:absolute;top:-7px;right:-9px;min-width:16px;height:16px;border-radius:8px;background:var(--red);color:#fff;font:800 .65rem/16px Archivo,sans-serif;text-align:center;padding:0 3px}
+.nb:empty{display:none}
+.nt{display:none;position:absolute;right:0;top:150%;width:min(330px,calc(100vw - 24px));background:#fff;color:#111;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.35);z-index:10;overflow:hidden;font-weight:400;text-align:left}
+.nt.on{display:block}
+.nth{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #ddd;font-weight:800}
+.nth .mk{border:0;background:none;color:var(--red);font-weight:600;font-size:.8rem}
+.nt a{display:block;padding:10px 14px;border-bottom:1px solid #eee;font-size:.88rem;line-height:1.35;color:#111}
+.nt a:hover{background:#f3f3f5;color:#111}
+.nt a small{display:block;color:#666}
+.nt a.un{background:#fff4f3}
+.nt a.un::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:8px}
+.ph{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.pav{flex:none;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--red),#f5a524,#1da1f2,var(--red))}
+.ph h1{font:800 1.6rem Archivo,sans-serif;margin:0}
+.ph p{margin:2px 0;color:var(--muted)}
+.pst{display:flex;gap:28px;margin-top:12px}
+.pst b{display:block;font:800 1.3rem Archivo,sans-serif}
+.pst span{font-size:.85rem;color:var(--muted)}
+.ptabs{display:flex;gap:8px;margin:22px 0 14px;flex-wrap:wrap}
+.ptab{border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);padding:7px 14px;font-weight:600}
+.ptab.on{background:var(--red);border-color:var(--red);color:#fff}
+.plist{display:grid;gap:8px}
+.prow{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fw{border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);padding:6px 12px;font-weight:600}
+.fw.on{background:var(--ink);color:var(--bg)}
+.newp{border:0;border-radius:8px;background:var(--red);color:#fff;font:800 .95rem Archivo,sans-serif;padding:10px 18px}
+.newp:hover{filter:brightness(1.1)}
+.evlist{display:grid;gap:14px;max-width:720px}
+.evt{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.evh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.evk{color:#fff;font:600 .78rem Archivo,sans-serif;padding:3px 10px;border-radius:20px}
+.evd{color:var(--muted);font-size:.88rem}
+.evi{width:100%;max-height:300px;object-fit:cover;border-radius:8px;margin-bottom:10px}
+.evt h3{font:800 1.15rem Archivo,sans-serif;margin:0 0 6px}
+.evl{margin:0 0 6px;font-size:.9rem}
+.evx{margin-top:8px;border:1.5px solid var(--line);background:none;border-radius:6px;padding:5px 12px;font-weight:600;color:var(--muted)}
+.avwrap{position:relative}
+button.dot{display:block;border:0;padding:0;cursor:pointer}
+.pav,button.dot{background-size:cover;background-position:center}
+.um button{display:block;width:100%;text-align:left;padding:10px 14px;border:0;border-bottom:1px solid #eee;background:none;color:#111;font-size:.9rem}
+.um button:hover{background:#f3f3f5}
+.ac{padding:14px}
+.ac p{margin:0 0 12px;font-size:.9rem;color:#333;line-height:1.4}
+.um .ac button{text-align:center;padding:10px;border:1.5px solid #111;border-radius:8px;margin-bottom:8px;font-weight:800;background:#fff;color:#111}
+.um .ac button.newp{background:var(--red);border-color:var(--red);color:#fff}
+.ferr{color:var(--red);font-size:.88rem;min-height:1.2em;margin:0 0 8px}
+.ghostb{border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);font:800 .95rem Archivo,sans-serif;padding:9px 18px}
+</style>
+</head>
+<body data-g="home">
+<header class="nav">
+ <a class="logo" href="#" aria-label="AIO Music"><img class="logo-img" src="data:image/png;base64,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" alt="AIO Music"></a>
+ <form class="search" id="searchForm" role="search"><input id="q" type="search" placeholder="Pesquisar" aria-label="Pesquisar"><button type="submit" aria-label="Pesquisar">&#128269;</button></form>
+ <nav class="links" aria-label="Principal">
+  <a href="#artistas">Artistas</a><a href="#musicas">Músicas</a><a href="#videos">Vídeos</a>
+  <div class="more"><button id="mb" aria-expanded="false">Ver Mais &#9662;</button>
+   <div class="menu" id="mn"><button data-f="song">Adicionar música</button><button data-f="album">Adicionar álbum</button><a href="#sobre">Sobre o Aio Music</a></div></div>
+  <div class="user"><div class="bellwrap"><button class="bell" id="bb" aria-label="Notificações" aria-expanded="false">&#128276;<b class="nb" id="nb"></b></button><div class="nt" id="nt" role="region" aria-label="Notificações"></div></div><div class="avwrap"><button class="dot" id="av" aria-label="Entrar" aria-expanded="false"></button><div class="nt um" id="um"></div></div></div>
+ </nav>
+</header>
+<div class="pills" id="pills"></div>
+<main id="app"></main>
+<div class="toast" id="toast" role="status"></div>
+<footer>© 2026 Aio Music · Uma marca do Aio Studio</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+window.aioSupabase = window.supabase.createClient(
+  "https://pfjrexzznjvkryllimyu.supabase.co",
+  "sb_publishable_39mWHJHBVsVxfl9g-1vV0w_-92QDqgK",
+  { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }
+);
+</script>
+<script>
+(function(){
+var G=[
+{id:"kuduro",n:"Kuduro/Afro House",i:"\u263A",c:["#ff5a00","#ffb000"],d:"Batidas rápidas e energia para a pista. O som que nasceu nas ruas de Luanda."},
+{id:"semba",n:"Semba",i:"\u2689",c:["#0a8f5b","#7bd88f"],d:"A raiz da música angolana: ritmo de dança, guitarras e histórias."},
+{id:"kizomba",n:"Kisomba/Zouk",i:"\u2665",c:["#d6247a","#ff8bb8"],d:"Dança a dois, ritmo lento e letras de amor."},
+{id:"rap",n:"Rap/Hip Hop",i:"$",c:["#6c3df0","#b79df0"],d:"Rimas, batidas e a voz de uma nova geração."},
+{id:"varios",n:"Vários Artistas",i:"\u25CF",c:["#0a7bd6","#6cc4ff"],d:"Coletâneas e colaborações de todos os estilos."},
+{id:"gospel",n:"Gospel",i:"\u2600",c:["#c99700","#ffd966"],d:"Louvor e adoração em português e línguas nacionais."},
+{id:"mpa",n:"MPA",i:"\u266B",c:["#c2410c","#f59e6c"],d:"Música Popular Angolana: o som de sempre, com sotaque novo."}];
+var T=[];
+G.forEach(function(g){for(var k=1;k<=8;k++){var al=k%3===1;T.push({g:g.id,gn:g.n,al:al,t:(al?"Álbum ":"Música ")+g.n.split("/")[0]+" exemplo "+k,a:"Artista "+k,c:g.c,fmt:al?"ZIP (MP3)":"MP3",q:al?"320 kbps":"256 kbps",y:2020+k%7,sz:al?(60+k*4)+" MB":(4+k)+" MB",tr:al?["Faixa 1","Faixa 2","Faixa 3","Faixa 4","Faixa 5","Faixa 6"]:null,img:"",url:""})}});
+var HOME_PHRASES=[
+ "Escolhe um estilo, descobre novos sons e descarrega a música angolana.",
+ "Entra no ritmo de Angola, encontra os teus artistas e acompanha os lançamentos.",
+ "Do Kuduro ao Semba, ouve, explora e vive a música angolana.",
+ "Os sons de Angola reunidos num só lugar, por estilo e por paixão."
+];
+var PHRASES={
+ kuduro:["Batidas rápidas e energia para a pista.","Sons fortes, dança e atitude vindos das ruas de Luanda.","Kuduro e Afro House para levantar a energia.","Ritmos quentes para dançar sem parar."],
+ semba:["A raiz da música angolana: ritmo de dança, guitarras e histórias.","Guitarras, tradição e histórias que passam de geração em geração.","O balanço do Semba encontra novas vozes e novos caminhos.","A alma de Angola cantada com ritmo, memória e sentimento."],
+ kizomba:["Dança a dois, ritmo lento e letras de amor.","Melodias suaves para dançar perto e sentir cada palavra.","Kizomba e Zouk com emoção, elegância e muito coração.","Ritmos envolventes para acompanhar momentos especiais."],
+ rap:["Rimas, batidas e a voz de uma nova geração.","Palavras fortes, ideias novas e batidas que falam pela rua.","O Rap angolano dá voz à realidade, à atitude e ao futuro.","Barras, flow e identidade numa só batida."],
+ varios:["Coletâneas e colaborações de todos os estilos.","Várias vozes, vários ritmos e uma só paixão pela música.","Descobre encontros inesperados entre artistas angolanos.","Uma mistura de sons para ouvir sem escolher apenas um estilo."],
+ gospel:["Louvor e adoração em português e línguas nacionais.","Canções de fé, esperança e força para todos os momentos.","Vozes que inspiram, elevam e aproximam corações.","Música para celebrar, agradecer e renovar a esperança."],
+ mpa:["Música Popular Angolana: o som de sempre, com sotaque novo.","Tradição e modernidade encontram-se na Música Popular Angolana.","O som popular de Angola continua vivo em novas interpretações.","Raízes fortes, melodias marcantes e sotaque angolano."]
+};
+var copyIndex=0;
+function homePhrase(){return HOME_PHRASES[copyIndex%HOME_PHRASES.length]}
+function genrePhrase(id){var a=PHRASES[id]||[];return a.length?a[copyIndex%a.length]:gi(id).d}
+function rotatePhrases(){copyIndex++;var h=(location.hash||"#").slice(1),g=gi(h),banner=document.querySelector(".banner p");if(banner)banner.textContent=g?genrePhrase(g.id):homePhrase();document.querySelectorAll("[data-gcopy]").forEach(function(el){el.textContent=genrePhrase(el.getAttribute("data-gcopy"))})}
+setInterval(rotatePhrases,6000);
+var app=document.getElementById("app"),q=document.getElementById("q"),pills=document.getElementById("pills");
+function gi(id){return G.filter(function(x){return x.id===id})[0]}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pillsHtml(cur){return G.map(function(g){return '<a class="pill'+(g.id===cur?' on':'')+'" href="#'+g.id+'">'+g.n+' '+g.i+'</a>'}).join("")}
+function trackCard(x,idx){return '<article class="track'+(x.tr?' album':'')+'"><div class="cover" style="--c1:'+x.c[0]+';--c2:'+x.c[1]+'">'+(x.img?'<img src="'+esc(x.img)+'" alt="Capa de '+esc(x.t)+'">':x.t.charAt(0))+'<span class="badge">'+(x.al?'Álbum':'Single')+'</span><button class="prof" data-a="'+esc(x.a)+'" aria-label="Perfil de '+esc(x.a)+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.6-4.6 4-7 8.5-7s7.9 2.4 8.5 7z"/></svg></button></div><div class="tbody"><h3>'+esc(x.t)+'</h3><dl class="meta"><dt>Género</dt><dd>'+esc(x.gn)+'</dd><dt>Formato</dt><dd>'+x.fmt+'</dd><dt>Qualidade</dt><dd>'+x.q+'</dd><dt>Lançamento</dt><dd>'+x.y+'</dd><dt>Tamanho</dt><dd>'+x.sz+'</dd></dl>'+(x.tr?'<p class="hint">Toca no card para ver as faixas</p><div class="tview"><h4>Faixas ('+x.tr.length+')</h4><ol>'+x.tr.map(function(n){return '<li>'+esc(n)+'</li>'}).join('')+'</ol></div>':'')+admBtn("edt",idx)+'<button class="dl" data-i="'+idx+'">Download</button></div></article>'}
+var PS=6,pg=1;function pager(n){if(n<2)return"";var s=Math.max(1,Math.min(pg-2,n-4)),e=Math.min(n,s+4),h='<nav class="pager" aria-label="Páginas"><button data-p="1"'+(pg===1?' disabled':'')+'>Início</button><button data-p="'+(pg-1)+'"'+(pg===1?' disabled':'')+'>Voltar</button>';for(var i=s;i<=e;i++)h+='<button data-p="'+i+'"'+(i===pg?' class="cur" aria-current="page"':'')+'>'+i+'</button>';return h+'<button data-p="'+(pg+1)+'"'+(pg===n?' disabled':'')+'>Avançar</button><button data-p="'+n+'"'+(pg===n?' disabled':'')+'>Último</button></nav>'}function tracks(list){var f=q.value.trim().toLowerCase();var r=list.filter(function(x){return !f||(x.t+x.a).toLowerCase().indexOf(f)>-1});
+ var n=Math.max(1,Math.ceil(r.length/PS));if(pg>n)pg=n;r=r.slice((pg-1)*PS,pg*PS);return r.length?'<div class="tracks">'+r.map(function(x){return trackCard(x,T.indexOf(x))}).join("")+'</div>'+pager(n):'<p class="empty">Nenhum resultado para “'+esc(q.value)+'”. Tenta outro nome.</p>'}
+function artists(list){var seen={};return '<div class="artists">'+list.filter(function(x){var k=x.g+x.a;if(seen[k])return 0;seen[k]=1;return 1}).slice(0,10).map(function(x){return '<div class="artist"><i style="--c1:'+x.c[0]+';--c2:'+x.c[1]+'"></i>'+esc(x.a)+'</div>'}).join("")+'</div>'}
+var VV=["2,4 M","1,9 M","1,5 M","1,1 M","980 mil","870 mil","760 mil","640 mil","520 mil","410 mil"],AR=[1,2,3,4,5,1,2,6,7,8],VIDS=[],vcur=0,vlist=[],vrand=false;
+for(var vi=0;vi<10;vi++)VIDS.push({i:vi,t:"Vídeo exemplo "+(vi+1),a:"Artista "+AR[vi],v:VV[vi],d:"3:"+(10+vi*4),c:G[vi%G.length].c,yt:""});
+function ytId(s){var m=String(s||"").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(s)?s:"")}
+function vmRender(){var cur=VIDS[vcur],el=document.getElementById("vm");if(!el){el=document.createElement("div");el.id="vm";el.className="vm-back";document.body.appendChild(el);document.documentElement.style.overflow="hidden"}
+ el.innerHTML='<div class="vm" role="dialog" aria-modal="true" aria-label="Reprodutor de vídeo"><button class="vm-x" aria-label="Fechar">✕</button><div class="vm-main"><div class="vm-screen" style="--c1:'+cur.c[0]+';--c2:'+cur.c[1]+'">'+(ytId(cur.yt)?'<iframe src="https://www.youtube-nocookie.com/embed/'+ytId(cur.yt)+'?autoplay=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="'+esc(cur.t)+'"></iframe>':'<div class="vm-ph"><div class="play" aria-hidden="true">▶</div><p>Este vídeo ainda não foi adicionado.</p></div>')+'</div><h3>'+esc(cur.t)+'</h3><p class="vm-by">'+esc(cur.a)+' · '+cur.v+' visualizações</p>'+(ytId(cur.yt)?'<p class="vm-by"><a href="https://www.youtube.com/watch?v='+ytId(cur.yt)+'" target="_blank" rel="noopener">Abrir no YouTube</a></p>':'')+'</div><aside class="vm-list"><h4>'+(vrand?'Vídeos sugeridos':'Playlist de '+esc(cur.a))+'</h4>'+(vrand?'<p class="vm-note">'+esc(cur.a)+' não tem outros vídeos. Estes são aleatórios.</p>':'')+vlist.map(function(v){return '<button class="vm-item'+(v.i===vcur?' on':'')+'" data-v="'+v.i+'"><span class="tn" style="--c1:'+v.c[0]+';--c2:'+v.c[1]+'"></span><span><strong>'+esc(v.t)+'</strong><small>'+esc(v.a)+' · '+v.d+'</small></span></button>'}).join('')+'</aside></div>';
+ var x=el.querySelector(".vm-x");if(x)x.focus()}
+function vmClose(){PEND=null;var el=document.getElementById("vm");if(el)el.remove();document.documentElement.style.overflow=""}
+function openVideo(i){vcur=i;var cur=VIDS[i],same=VIDS.filter(function(v){return v.a===cur.a});
+ if(same.length>1){vrand=false;vlist=same}else{vrand=true;vlist=[cur].concat(VIDS.filter(function(v){return v.i!==i}).sort(function(){return Math.random()-.5}).slice(0,5))}
+ vmRender()}
+document.addEventListener("click",function(e){var el=document.getElementById("vm");if(!el)return;var it=e.target.closest(".vm-item");if(it){vcur=+it.getAttribute("data-v");vmRender();return}if(e.target.closest(".vm-x")||e.target===el)vmClose()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")vmClose()});
+var ART_ORD=null,ARTISTS=[];for(var ai=0;ai<20;ai++){var ag=G[ai%G.length];ARTISTS.push({n:"Artista "+(ai+1),g:ag.n,c:ag.c,f:(ai<8?["1,2 M","980 mil","860 mil","730 mil","640 mil","520 mil","410 mil","330 mil"][ai]:(300-ai*10)+" mil"),d:"Descrição do artista. Aqui entra uma breve biografia, o estilo e os lançamentos mais recentes.",img:"",wa:"",ig:"",yt:"",em:""})}
+function artistCards(){if(!ART_ORD)ART_ORD=ARTISTS.slice().sort(function(){return Math.random()-.5});var f=q.value.trim().toLowerCase(),L=ART_ORD.filter(function(a){return !f||(a.n+a.g).toLowerCase().indexOf(f)>-1});
+ if(!L.length)return '<p class="empty">Nenhum artista encontrado para “'+esc(q.value)+'”.</p>';
+ var B=[["wa","WhatsApp"],["ig","Instagram"],["yt","YouTube"],["em","E-mail"]];var n=Math.ceil(L.length/PS);if(pg>n)pg=n;L=L.slice((pg-1)*PS,pg*PS);
+ return '<div class="agrid">'+L.map(function(a){return '<article class="acard"><div class="aimg" style="--c1:'+a.c[0]+';--c2:'+a.c[1]+'">'+(a.img?'<img src="'+esc(a.img)+'" alt="Foto de '+esc(a.n)+'">':a.n.split(" ")[1])+'<span class="badge">'+esc(a.g)+'</span></div><div class="tbody"><h3>'+esc(a.n)+'</h3><p class="adesc">'+esc(a.d)+'</p><p class="mt">'+a.f+' seguidores</p>'+admBtn("eda",ARTISTS.indexOf(a))+'<div class="cts">'+B.map(function(b){var u=a[b[0]];if(u&&b[0]==="em"&&u.indexOf("mailto:")!==0)u="mailto:"+u;if(u&&b[0]==="wa"&&u.indexOf("http")!==0)u="https://wa.me/"+u.replace(/\D/g,"");return '<button class="ct" data-u="'+esc(u||"")+'" data-a="'+esc(a.n)+'">'+b[1]+'</button>'}).join('')+'</div></div></article>'}).join('')+'</div>'+pager(n)}
+var PEND=null;
+function openForm(kind){if(!cu()){PEND=kind;openAuth("up","Inscreve-te para adicionar músicas, álbuns e publicações.");return}if(kind==="event")return openEventForm();if(kind==="follower-message")return openFollowerMessageForm();var al=kind==="album",el=document.getElementById("vm");if(!el){el=document.createElement("div");el.id="vm";el.className="vm-back";document.body.appendChild(el);document.documentElement.style.overflow="hidden"}
+ function op(a){return a.map(function(v){return '<option>'+v+'</option>'}).join('')}
+ function fl(l,i,full){return '<label'+(full?' class="full"':'')+'><span>'+l+'</span>'+i+'</label>'}
+ var gs=G.map(function(g){return '<option value="'+g.id+'">'+g.n+'</option>'}).join('');
+ el.innerHTML='<div class="vm fm" role="dialog" aria-modal="true" aria-label="Adicionar '+(al?'álbum':'música')+'"><button class="vm-x" aria-label="Fechar">✕</button><form id="fm"><h3>Adicionar '+(al?'álbum':'música')+'</h3><input type="hidden" name="kind" value="'+kind+'"><div class="fgrid">'
+ +fl(al?'Nome do álbum':'Título da música','<input name="t" required>',1)+fl('Artista','<input name="a" required>')+fl('Género','<select name="g" required>'+gs+'</select>')
+ +fl('Formato','<select name="fmt">'+op(al?['ZIP','RAR','7Z']:['MP3','WAV','FLAC','M4A','AAC'])+'</select>')+fl('Qualidade','<select name="q">'+op(['128 kbps','192 kbps','256 kbps','320 kbps','FLAC (sem perdas)'])+'</select>')
+ +fl('Ano de lançamento','<input name="y" type="number" min="1950" max="2100" value="2026" required>')+fl('Tamanho','<input name="sz" placeholder="ex.: 8 MB">')
+ +fl('Capa (imagem)','<input name="cover" type="file" accept="image/*">',1)
+ +(al?fl('Faixas do álbum (uma por linha)','<textarea name="tr" rows="5" required></textarea>',1):'')
+ +fl('Ficheiro para download','<input name="file" type="file">',1)+fl('Ou link de download','<input name="url" type="url" placeholder="https://">',1)
+ +'</div><button class="dl" type="submit">Publicar</button></form></div>';
+ var f1=el.querySelector("input[name=t]");if(f1)f1.focus()}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-f]");if(b)openForm(b.getAttribute("data-f"))});
+document.addEventListener("submit",function(e){var f=e.target;if(f.id!=="fm")return;e.preventDefault();var d=new FormData(f),g=gi(d.get("g")),al=d.get("kind")==="album",cv=f.querySelector("[name=cover]").files[0],fi=f.querySelector("[name=file]").files[0];
+ function done(img){var tr=al?String(d.get("tr")||"").split("\n").map(function(s){return s.trim()}).filter(Boolean):null;
+  T.unshift({mine:true,by:ME,g:g.id,gn:g.n,al:al,t:d.get("t"),a:d.get("a"),c:g.c,fmt:d.get("fmt"),q:d.get("q"),y:d.get("y"),sz:d.get("sz")||(fi?(fi.size/1048576).toFixed(1)+" MB":"—"),tr:tr&&tr.length?tr:null,img:img||"",url:fi?URL.createObjectURL(fi):(d.get("url")||"")});
+  admNotify(al?"álbum":"música",String(d.get("t")),cu()&&cu().n);vmClose();var h="#"+g.id;pg=1;if(location.hash===h)render();else location.hash=h;showToast((al?"Álbum":"Música")+" adicionado em "+g.n+".")}
+ if(cv){var r=new FileReader();r.onload=function(){done(r.result)};r.readAsDataURL(cv)}else done("")});
+var ptab="pub",P=[];for(var pi=0;pi<12;pi++)P.push({n:"Utilizador "+(pi+1),fer:pi%3!==2,ing:pi%2===0});
+var N=[{t:"Artista 1 publicou um novo álbum",w:"há 5 min",h:"#kuduro"},{t:"A tua música foi baixada 120 vezes",w:"há 1 h",h:"#perfil"},{t:"Utilizador 3 começou a seguir-te",w:"há 3 h",h:"#perfil"},{t:"Novo vídeo no Top 10 mais vistos",w:"ontem",h:"#",r:1},{t:"Bem-vindo ao Aio Music",w:"há 2 dias",h:"#sobre",r:1}];
+var nb=document.getElementById("nb"),nt=document.getElementById("nt"),bb=document.getElementById("bb");
+function renderNt(){var adm=false;try{adm=isAdm(cu())}catch(x){}var vis=N.map(function(n,i){return [n,i]}).filter(function(p){return !p[0].adm||adm});var u=vis.filter(function(p){return !p[0].r}).length;nb.textContent=u||"";nt.innerHTML='<div class="nth"><span>Notificações</span><button class="mk">Marcar como lidas</button></div>'+vis.map(function(p){var n=p[0];return '<a class="'+(n.r?'':'un')+'" href="'+(n.h||"#")+'" data-n="'+p[1]+'">'+(n.kind?'<b>'+esc(n.kind)+'</b> · ':'')+esc(n.t)+'<small>'+n.w+'</small></a>'}).join('')}
+function ntClose(){nt.classList.remove("on");bb.setAttribute("aria-expanded","false")}
+bb.addEventListener("click",function(){var o=nt.classList.toggle("on");bb.setAttribute("aria-expanded",o)});
+document.addEventListener("click",function(e){if(e.target.closest(".mk")){N.forEach(function(n){n.r=1});renderNt();return}var a=e.target.closest(".nt a");if(a){N[+a.getAttribute("data-n")].r=1;renderNt();ntClose();return}if(!e.target.closest(".bellwrap"))ntClose()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")ntClose()});
+renderNt();
+var EV=[{k:"Show",t:"Noite de Kuduro ao vivo",d:"2026-12-19",h:"21:00",l:"Luanda (local a confirmar)",x:"Vem dançar connosco. Mais detalhes em breve.",img:""},{k:"Viagem",t:"Viagem a Benguela para gravar o videoclipe",d:"2027-01-10",h:"07:00",l:"Benguela",x:"Vamos gravar o novo videoclipe. Acompanha os bastidores.",img:""},{k:"Lançamento",t:"Novo álbum a caminho",d:"2026-12-05",h:"",l:"",x:"O álbum sai em breve. Fica atento aqui no perfil.",img:""}];
+var EC={"Show":"#d6247a","Viagem":"#0a7bd6","Lançamento":"#ff5a00","Festival":"#6c3df0","Aviso":"#c99700","Outro":"#555"};
+function fmtD(s){var m=String(s||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return s||"";return +m[3]+" "+["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][+m[2]-1]+" "+m[1]}
+function evCard(p,i){return '<article class="evt"><div class="evh"><span class="evk" style="background:'+(EC[p.k]||"#555")+'">'+esc(p.k)+'</span><span class="evd">'+fmtD(p.d)+(p.h?' · '+esc(p.h):'')+'</span></div>'+(p.img?'<img class="evi" src="'+esc(p.img)+'" alt="Imagem de '+esc(p.t)+'">':'')+'<h3>'+esc(p.t)+'</h3>'+(p.l?'<p class="evl">&#128205; '+esc(p.l)+'</p>':'')+(p.x?'<p class="adesc">'+esc(p.x)+'</p>':'')+reBar(p,i)+(p.mine?'<button class="evx" data-e="'+i+'">Eliminar</button>':'')+'</article>'}
+function openFollowerMessageForm(){var u=cu();if(!u){PEND="follower-message";return openAuth("in","Entra para enviar mensagens aos teus seguidores.")}if(!canPost(u)){showToast("Só podes enviar mensagens a partir de "+MINSEG+" seguidores.");return}var el=document.getElementById("vm");if(!el){el=document.createElement("div");el.id="vm";el.className="vm-back";document.body.appendChild(el);document.documentElement.style.overflow="hidden"}el.innerHTML='<div class="vm fm" role="dialog" aria-modal="true" aria-label="Mensagem aos seguidores"><button class="vm-x" aria-label="Fechar">✕</button><form id="ffn"><h3>Mensagem aos seguidores</h3><p class="vm-note">Já atingiste '+MINSEG.toLocaleString("pt-PT")+' seguidores. A mensagem aparecerá no sininho dos teus seguidores.</p><div class="fgrid">'+fld('Mensagem','<textarea name="t" rows=4 maxlength="200" required placeholder="Escreve uma novidade para os teus seguidores"></textarea>',1)+fld('Ligação (opcional)','<input name="h" type="url" placeholder="https://">',1)+'</div><p class="ferr" id="aerr" role="alert"></p><button class="newp" type="submit" style="width:100%">Enviar ao sininho</button></form></div>';var f=el.querySelector("textarea");if(f)f.focus()}
+
+function openEventForm(){var u0=cu();if(u0&&!canPost(u0)){showToast("Precisas de "+MINSEG+" seguidores para publicar.");return}var el=document.getElementById("vm");if(!el){el=document.createElement("div");el.id="vm";el.className="vm-back";document.body.appendChild(el);document.documentElement.style.overflow="hidden"}
+ function fl(l,i,full){return '<label'+(full?' class="full"':'')+'><span>'+l+'</span>'+i+'</label>'}
+ var ty=Object.keys(EC).map(function(v){return '<option>'+v+'</option>'}).join('');
+ el.innerHTML='<div class="vm fm" role="dialog" aria-modal="true" aria-label="Nova publicação"><button class="vm-x" aria-label="Fechar">✕</button><form id="fe"><h3>Nova publicação</h3><div class="fgrid">'+fl('Tipo','<select name="k">'+ty+'</select>',1)+fl('Título','<input name="t" required placeholder="ex.: Show em Luanda">',1)+fl('Data','<input name="d" type="date" required>')+fl('Hora','<input name="h" type="time">')+fl('Local','<input name="l" placeholder="Cidade ou espaço">',1)+fl('Descrição','<textarea name="x" rows="4"></textarea>',1)+fl('Imagem (opcional)','<input name="img" type="file" accept="image/*">',1)+'</div><button class="newp" type="submit" style="width:100%">Publicar</button></form></div>';
+ var f1=el.querySelector("input[name=t]");if(f1)f1.focus()}
+document.addEventListener("submit",function(e){var f=e.target;if(f.id!=="ffn")return;e.preventDefault();var u=cu();if(!u||!canPost(u)){vmClose();showToast("Só podes enviar mensagens a partir de "+MINSEG+" seguidores.");return}var d=new FormData(f),text=String(d.get("t")||"").trim(),href=String(d.get("h")||"").trim()||"#perfil";if(!text)return;N.unshift({t:u.n+" enviou uma novidade: "+text,w:"agora",h:href,kind:"Artista",target:"followers",by:u.e});try{dataSv()}catch(x){}renderNt();vmClose();showToast("Mensagem enviada para o sininho dos teus seguidores.")});
+document.addEventListener("submit",function(e){var f=e.target;if(f.id!=="fe")return;e.preventDefault();var u1=cu();if(!u1||!canPost(u1)){vmClose();showToast("Precisas de "+MINSEG+" seguidores para publicar.");return}var d=new FormData(f),im=f.querySelector("[name=img]").files[0];
+ function done(img){EV.unshift({by:ME,k:d.get("k"),t:d.get("t"),d:d.get("d"),h:d.get("h"),l:d.get("l"),x:d.get("x"),img:img||"",mine:1});admNotify("publicação",String(d.get("t")),cu()&&cu().n);vmClose();ptab="pub";if(location.hash==="#perfil")render();else location.hash="#perfil";showToast("Publicação adicionada.")}
+ if(im){var r=new FileReader();r.onload=function(){done(r.result)};r.readAsDataURL(im)}else done("")});
+var ACC=[],ME="";try{ACC=JSON.parse(localStorage.getItem("aio_acc")||"[]");ME=localStorage.getItem("aio_me")||""}catch(x){}
+var FME="";try{FME=localStorage.getItem("aio_fme")||""}catch(x){}
+function sv(){try{localStorage.setItem("aio_acc",JSON.stringify(ACC));localStorage.setItem("aio_me",ME);localStorage.setItem("aio_fme",FME);if(ME)localStorage.setItem("aio_last",ME)}catch(x){}}
+function lastE(){try{return localStorage.getItem("aio_last")||""}catch(x){return ""}}
+function cu(){return ACC.filter(function(a){return a.e===ME})[0]||null}
+var av=document.getElementById("av"),um=document.getElementById("um");
+function paintAv(){var u=cu();av.style.backgroundImage=u&&u.img?"url("+u.img+")":"";av.setAttribute("aria-label",u?"Conta de "+u.n:(fcu()?"Conta de "+fcu().n:"Entrar"));try{renderNt()}catch(x){}}
+function umClose(){um.classList.remove("on");av.setAttribute("aria-expanded","false")}
+async function hp(s){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("aio:"+s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+function modal(html){var el=document.getElementById("vm");if(!el){el=document.createElement("div");el.id="vm";el.className="vm-back";document.body.appendChild(el);document.documentElement.style.overflow="hidden"}el.innerHTML='<div class="vm fm" role="dialog" aria-modal="true"><button class="vm-x" aria-label="Fechar">✕</button>'+html+'</div>';var f=el.querySelector("input");if(f)f.focus()}
+function fld(l,i,full){return '<label'+(full?' class="full"':'')+'><span>'+l+'</span>'+i+'</label>'}
+function openAuth(m,note){var up=m==="up";modal('<div class="ptabs" style="margin-top:0"><button class="ptab'+(up?'':' on')+'" data-am="in">Entrar</button><button class="ptab'+(up?' on':'')+'" data-am="up">Inscrever-se</button></div><form id="fa" data-m="'+m+'"><div class="fgrid">'+(up?fld('Nome','<input name="n" required autocomplete="name">',1):'')+fld('E-mail','<input name="e" type="email" inputmode="email" autocapitalize="none" spellcheck="false" required autocomplete="'+(up?'email':'username')+'" value="'+esc(up?'':lastE())+'">',1)+fld('Palavra-passe','<input name="p" type="password" required '+(up?'minlength="6" ':'')+'autocomplete="'+(up?'new-password':'current-password')+'">',1)+'</div><p class="ferr" id="aerr" role="alert"></p><button class="newp" type="submit" style="width:100%">'+(up?'Criar conta':'Entrar')+'</button></form>');if(note){var nf=document.getElementById("fa");if(nf)nf.insertAdjacentHTML("beforebegin",'<p class="vm-note">'+note+'</p>')}}
+function openEdit(){var u=cu();if(!u)return openAuth("in");modal('<form id="fp"><h3>Editar perfil</h3><div class="fgrid">'+fld('Nome','<input name="n" required value="'+esc(u.n)+'">',1)+fld('Nome de utilizador','<input name="u" required value="'+esc(u.u)+'">',1)+fld('Descrição','<textarea name="b" rows="3">'+esc(u.b||"")+'</textarea>',1)+fld('Foto de perfil','<input name="img" type="file" accept="image/*">',1)+'</div><p class="ferr" id="aerr" role="alert"></p><button class="newp" type="submit" style="width:100%">Guardar</button></form>')}
+function shrink(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=256,c=document.createElement("canvas");c.width=c.height=s;var m=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,s,s);cb(c.toDataURL("image/jpeg",.85))};im.onerror=function(){cb("")};im.src=r.result};r.readAsDataURL(file)}
+av.addEventListener("click",function(){var fe=fcu();if(fe){um.innerHTML='<div class="nth"><span>'+esc(fe.n)+'</span></div><button data-u="func">O meu cartão</button><button data-u="fedit">Editar nome e senha</button><button data-u="out">Terminar sessão</button>';var of=um.classList.toggle("on");av.setAttribute("aria-expanded",of);return}var u=cu();if(!u){um.innerHTML='<div class="nth"><span>Conta</span></div><div class="ac"><p>Entra ou inscreve-te para adicionar músicas, álbuns e publicar eventos.</p><button class="newp" data-auth="in">Entrar</button><button data-auth="up">Inscrever-se</button></div>';var o0=um.classList.toggle("on");av.setAttribute("aria-expanded",o0);return}um.innerHTML='<div class="nth"><span>'+esc(u.n)+'</span></div><button data-u="perfil">Ver perfil</button><button data-u="prog">Progresso</button>'+(isAdm(u)?'<button data-u="admin">Área administrativa</button>':'')+'<button data-u="edit">Editar perfil</button><button data-u="out">Terminar sessão</button>';var o=um.classList.toggle("on");av.setAttribute("aria-expanded",o)});
+document.addEventListener("click",function(e){var am=e.target.closest("[data-am]");if(am){openAuth(am.getAttribute("data-am"));return}var ao=e.target.closest("[data-auth]");if(ao){umClose();openAuth(ao.getAttribute("data-auth"));return}if(e.target.closest("[data-ed]")){openEdit();return}
+ var ub=e.target.closest(".um button");if(ub){var w=ub.getAttribute("data-u");umClose();if(w==="perfil")location.hash="#perfil";else if(w==="admin")location.hash="#admin";else if(w==="prog")location.hash="#progresso";else if(w==="func")location.hash="#funcionario";else if(w==="fedit")funcEdit();else if(w==="edit")openEdit();else if(w==="out"){var finishOut=function(){ME="";FME="";sv();paintAv();render();showToast("Sessão terminada.")};if(window.aioSupabase)window.aioSupabase.auth.signOut().then(finishOut).catch(finishOut);else finishOut()}return}
+ if(!e.target.closest(".avwrap"))umClose()});
+function syncLocalFromSupabase(user,displayName){var em=String(user.email||"").toLowerCase(),meta=user.user_metadata||{},a=ACC.filter(function(z){return z.e===em})[0];if(!a){var base=em.split("@")[0].replace(/[^a-z0-9_]/g,"")||"utilizador",un=base,k=1;while(ACC.some(function(z){return z.u===un}))un=base+(++k);a={e:em,n:displayName||meta.display_name||base,u:un,b:"",img:"",ph:"",supabase_id:user.id};ACC.push(a)}else{a.supabase_id=user.id;if(displayName)a.n=displayName}return a}
+async function restoreSupabaseSession(){try{var r=await window.aioSupabase.auth.getSession(),session=r.data&&r.data.session;if(session&&session.user){var a=syncLocalFromSupabase(session.user);ME=String(session.user.email||"").toLowerCase();FME="";sv();paintAv();render()}}catch(x){console.warn("Sessão Supabase indisponível",x)}}
+document.addEventListener("submit",async function(e){var f=e.target,er=document.getElementById("aerr");
+ if(f.id==="fa"){e.preventDefault();var d=new FormData(f),m=f.getAttribute("data-m"),em=String(d.get("e")).trim().toLowerCase(),pw=String(d.get("p")||""),name=String(d.get("n")||"").trim();
+  var fu=FUNC.filter(function(z){return z.e===em})[0];
+  if(fu){var phf;try{phf=await hp(pw)}catch(x){er.textContent="Não foi possível validar esta conta.";return}if(m==="up"){er.textContent="Este e-mail pertence a um funcionário. Entra com a tua senha.";return}if(!fu.ph||fu.ph!==phf){er.textContent="E-mail ou palavra-passe incorretos.";return}FME=em;ME="";sv();vmClose();PEND=null;paintAv();showToast("Sessão iniciada.");if((location.hash||"")==="#funcionario")render();else location.hash="#funcionario";return}
+  var result;
+  try{result=m==="up"?await window.aioSupabase.auth.signUp({email:em,password:pw,options:{data:{display_name:name}}}):await window.aioSupabase.auth.signInWithPassword({email:em,password:pw})}catch(x){er.textContent="Não foi possível contactar a Supabase.";return}
+  if(result.error){er.textContent=result.error.message||"E-mail ou palavra-passe inválidos.";return}
+  var su=result.data&&result.data.user;
+  if(!su){er.textContent="A Supabase não devolveu um utilizador válido.";return}
+  if(!result.data.session){vmClose();showToast("Conta criada. Confirma o teu e-mail para continuar.");return}
+  var a=syncLocalFromSupabase(su,name);ME=em;FME="";sv();var pend=PEND;vmClose();PEND=null;paintAv();showToast(m==="up"?"Conta criada. Bem-vindo, "+a.n+".":"Sessão iniciada.");if(pend){render();openForm(pend);return}if(["#perfil","#admin"].indexOf(location.hash||"")>-1)render();else location.hash="#perfil";return}
+ if(f.id==="fp"){e.preventDefault();var d2=new FormData(f),u=cu(),un2=String(d2.get("u")).trim().toLowerCase().replace(/[^a-z0-9_]/g,"");
+  if(!un2){er.textContent="Escolhe um nome de utilizador com letras, números ou _.";return}
+  if(ACC.some(function(z){return z.u===un2&&z!==u})){er.textContent="Esse nome de utilizador já existe.";return}
+  u.n=String(d2.get("n")).trim();u.u=un2;u.b=String(d2.get("b")||"").trim();var fi=f.querySelector("[name=img]").files[0];
+  function fin(){sv();vmClose();paintAv();render();showToast("Perfil guardado.")}
+  if(fi)shrink(fi,function(img){if(img)u.img=img;fin()});else fin()}});
+paintAv();
+function profilePage(){var u=cu();if(!u)return '<section class="ph"><div><h1>Entra na tua conta</h1><p>Inicia sessão ou inscreve-te para ver o teu perfil, editá-lo e publicar eventos, músicas e álbuns.</p><p><button class="newp" data-auth="in">Entrar</button> <button class="ghostb" data-auth="up">Inscrever-se</button></p></div></section>';var me=EV,fe=P.filter(function(p){return p.fer}),ig=P.filter(function(p){return p.ing});
+ function rows(L){return L.length?'<div class="plist">'+L.map(function(p){var k=P.indexOf(p),c=G[k%G.length].c;return '<div class="prow"><i class="av" style="--c1:'+c[0]+';--c2:'+c[1]+'"></i><span class="nm">'+p.n+'</span><button class="fw'+(p.ing?' on':'')+'" data-k="'+k+'">'+(p.ing?'A seguir':'Seguir')+'</button></div>'}).join('')+'</div>':'<p class="empty">Ainda não há ninguém aqui.</p>'}
+ var body=ptab==="fer"?rows(fe):ptab==="ing"?rows(ig):postBox(u)+(me.length?'<div class="evlist">'+me.map(function(p){return evCard(p,EV.indexOf(p))}).join('')+'</div>':'<p class="empty">Ainda não publicaste nada. Anuncia um show, uma viagem ou um lançamento.</p>');
+ function tb(id,l){return '<button class="ptab'+(ptab===id?' on':'')+'" data-t="'+id+'">'+l+'</button>'}
+ return '<section class="ph"><i class="pav"'+(u.img?' style="background-image:url('+u.img+')"':'')+'></i><div><h1>'+esc(u.n)+'</h1><p>@'+esc(u.u)+'</p><p>'+(u.b?esc(u.b):'Adiciona uma descrição sobre ti e a tua música.')+'</p><p><button class="newp" data-ed="1">Editar perfil</button> <a class="ghostb" href="#progresso" style="display:inline-block">Ver progresso</a></p><div class="pst"><div><b>'+me.length+'</b><span>Publicações</span></div><div><b>'+seg(u)+'</b><span>Seguidores</span></div><div><b>'+ig.length+'</b><span>A seguir</span></div></div></div></section><div class="ptabs">'+tb("pub","Publicações")+tb("fer","Seguidores")+tb("ing","A seguir")+'</div>'+body}
+function rankings(){var A=[["Artista 1","1,2 M"],["Artista 2","980 mil"],["Artista 3","860 mil"],["Artista 4","730 mil"],["Artista 5","640 mil"]],D=["48 mil","41 mil","37 mil","30 mil","26 mil"],S=[0,9,18,27,36].map(function(i){return T[i]}).filter(Boolean);
+ return '<div class="rank-grid"><section class="rcard"><h3>Top 5 artistas mais seguidos</h3><ol>'+A.map(function(a,i){var c=G[i].c;return '<li><span class="pos">'+(i+1)+'</span><i class="av" style="--c1:'+c[0]+';--c2:'+c[1]+'"></i><span class="nm">'+a[0]+'</span><span class="mt">'+a[1]+' seguidores</span></li>'}).join('')+'</ol></section><section class="rcard"><h3>Top 5 músicas mais baixadas</h3><ol>'+S.map(function(s,i){return '<li><span class="pos">'+(i+1)+'</span><i class="av sq" style="--c1:'+s.c[0]+';--c2:'+s.c[1]+'"></i><span class="nm">'+esc(s.t)+'</span><span class="mt">'+D[i]+' downloads</span></li>'}).join('')+'</ol></section></div>'}
+function vidCard(v,rk){var b='<button class="vid" data-v="'+v.i+'"><span class="th" style="--c1:'+v.c[0]+';--c2:'+v.c[1]+'">'+(rk?'<span class="rk">'+(v.i+1)+'</span>':'')+'<span class="play" aria-hidden="true">▶</span><em>'+esc(String(v.d))+'</em></span><strong>'+esc(v.t)+'</strong><small>'+esc(String(v.v))+' visualizações</small></button>';return canDo("edv")?'<div class="vwrap">'+b+'<p style="margin:6px 0 0"><button class="sm" data-adm="edv" data-i="'+v.i+'">Editar</button></p></div>':b}
+function topVideos(){return '<h2>Top 10 vídeos mais vistos</h2>'+(VIDS.length?'<div class="vids">'+VIDS.slice(0,10).map(function(v){return vidCard(v,1)}).join('')+'</div>':'<p class="empty">Ainda não há vídeos.</p>')}
+var ADMINS=["admin@aiomusic.ao"];
+var atab="res",ADEL=null,DK="aio_data",FUNC=[];
+function S(v){return esc(String(v==null?"":v))}
+var CORP="aiomusic.ao";
+function fcu(){return FME?(FUNC.filter(function(z){return z.e===FME})[0]||null):null}
+function kz(n){return n==null||n===""||isNaN(+n)?"—":Number(n).toLocaleString("pt-PT")+" Kz"}
+function funcPage(){var u=fcu();
+ if(!u)return '<section class="ph"><div><h1>Área do funcionário</h1><p>Entra com o teu e-mail corporativo e a tua senha.</p><p><button class="newp" data-auth="in">Entrar</button></p></div></section>';
+ function row(l,v){return '<dt>'+l+'</dt><dd>'+v+'</dd>'}
+ return '<section class="ph"><i class="pav"></i><div><h1>'+S(u.n)+'</h1><p>'+S(u.c)+'</p><p><button class="newp" data-fe="1">Editar nome e senha</button></p></div></section><h2>O meu cartão de funcionário</h2><article class="rcard" style="max-width:520px"><dl class="meta">'+row("Nome",S(u.n))+row("Cargo",S(u.c))+row("E-mail corporativo",S(u.e))+row("Telefone",S(u.t)||"—")+row("Salário",kz(u.s))+row("Registado em",S(u.d))+'</dl><p class="hint">Só podes alterar o nome e a senha. Os restantes dados são geridos pela administração.</p><p class="hint">Como funcionário, também podes editar os cards das músicas, dos álbuns e dos vídeos nas páginas do site. Os artistas só o administrador edita.</p></article>'}
+function funcEdit(){var u=fcu();if(!u)return;modal('<form id="faef"><h3>Editar nome e senha</h3><div class="fgrid">'+fld('Nome completo','<input name="n" required value="'+S(u.n)+'">',1)+fld('Senha atual (só para mudar a senha)','<input name="po" type="password" autocomplete="current-password">',1)+fld('Nova senha','<input name="p" type="password" minlength="6" autocomplete="new-password">',1)+fld('Confirmar nova senha','<input name="p2" type="password" minlength="6" autocomplete="new-password">',1)+'</div><p class="ferr" id="aerr" role="alert"></p><button class="newp" type="submit" style="width:100%">Guardar</button></form>')}
+app.addEventListener("click",function(e){if(e.target.closest("[data-fe]"))funcEdit()});
+function canDo(k){return isAdm(cu())||(!!fcu()&&(k==="edt"||k==="edv"))}
+var MINSEG=1000,RX=[["👍","Gosto"],["❤️","Amei"],["🔥","Fogo"],["👏","Palmas"],["😮","Uau"],["👎","Não gosto",1],["😠","Zangado",1],["😢","Triste",1]];
+function seg(u){return typeof u.fol==="number"?u.fol:P.filter(function(p){return p.fer}).length}
+function canPost(u){return !!u&&(isAdm(u)||seg(u)>=MINSEG)}
+function postBox(u){if(canPost(u))return '<p><button class="newp" data-f="event">Nova publicação</button> <button class="ghostb" data-f="follower-message">Enviar mensagem aos seguidores</button></p>';var n=seg(u);return '<div class="lockbox"><p><b>Publicar ainda está bloqueado.</b> Só podes publicar a partir de '+MINSEG.toLocaleString("pt-PT")+' seguidores. Tens '+n.toLocaleString("pt-PT")+'.</p><div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="'+MINSEG+'" aria-valuenow="'+Math.min(n,MINSEG)+'"><i style="width:'+Math.min(100,Math.round(n/MINSEG*100))+'%"></i></div></div>'}
+function reBar(p,i){var key=ME||FME,mine=key&&p.rby?p.rby[key]:"",c={};RX.forEach(function(r){c[r[0]]=0});Object.keys(p.rby||{}).forEach(function(k){var e=p.rby[k];if(c[e]!=null)c[e]++});return '<div class="rx" role="group" aria-label="Reações">'+RX.map(function(r){return '<button class="rxb'+(r[2]?' neg':'')+(mine===r[0]?' on':'')+'" data-ri="'+i+'" data-rx="'+r[0]+'" aria-pressed="'+(mine===r[0])+'" aria-label="'+r[1]+'" title="'+r[1]+'">'+r[0]+' <span>'+c[r[0]]+'</span></button>'}).join('')+'</div>'}
+app.addEventListener("click",function(e){var b=e.target.closest(".rxb");if(!b)return;var key=ME||FME;if(!key){openAuth("in","Entra para reagir às publicações.");return}var p=EV[+b.getAttribute("data-ri")],em=b.getAttribute("data-rx");if(!p)return;p.rby=p.rby||{};if(p.rby[key]===em)delete p.rby[key];else p.rby[key]=em;dataSv();var y=window.scrollY;render();window.scrollTo(0,y)});
+function fmtN(n){return Number(n||0).toLocaleString("pt-PT")}
+function pv(v){var s=String(v||"").toLowerCase().replace(/\s/g,""),m=s.match(/^([\d.,]+)(m|mil|k)?$/);if(!m)return 0;var x=m[2]?parseFloat(m[1].replace(",",".")):parseFloat(m[1].replace(/[.,]/g,""));if(!isFinite(x))return 0;return Math.round(m[2]==="m"?x*1e6:m[2]?x*1e3:x)}
+function mst(n){var L=[10,50,100,500,1000,5000,10000,50000,100000,500000,1000000,5000000,10000000];for(var i=0;i<L.length;i++)if(n<L[i])return L[i];return n||1}
+function pbar(n,t){return '<div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="'+t+'" aria-valuenow="'+Math.min(n,t)+'"><i style="width:'+Math.min(100,Math.round(n/t*100))+'%"></i></div>'}
+function pcell(n,t){return '<div class="cell"><small>'+fmtN(n)+' / '+fmtN(t)+'</small>'+pbar(n,t)+'</div>'}
+function rxc(list){var c={};RX.forEach(function(r){c[r[0]]=0});list.forEach(function(p){Object.keys(p.rby||{}).forEach(function(k){var e=p.rby[k];if(c[e]!=null)c[e]++})});return c}
+function progressPage(){var u=cu();
+ if(!u)return '<section class="ph"><div><h1>O meu progresso</h1><p>Entra na tua conta para veres o progresso das tuas músicas, vídeos, seguidores e publicações.</p><p><button class="newp" data-auth="in">Entrar</button> <button class="ghostb" data-auth="up">Inscrever-se</button></p></div></section>';
+ var nm=String(u.n||"").trim().toLowerCase(),un="@"+String(u.u||"").toLowerCase();
+ var songs=T.filter(function(x){return x.mine&&x.by===u.e}),vids=VIDS.filter(function(v){var a=String(v.a||"").trim().toLowerCase();return a===nm||a===un||a===String(u.u||"").toLowerCase()}),posts=EV.filter(function(p){return p.mine&&(!p.by||p.by===u.e)});
+ var dl=songs.reduce(function(a,x){return a+(x.dl||0)},0),views=vids.reduce(function(a,v){return a+pv(v.v)},0),c=rxc(posts),pos=0,neg=0;
+ RX.forEach(function(r){if(r[2])neg+=c[r[0]];else pos+=c[r[0]]});var tot=pos+neg,sg=seg(u);
+ var h='<div class="admh"><h1>O meu progresso</h1><span class="admtag">'+S(u.n)+'</span></div>';
+ h+='<div class="ast"><div><b>'+songs.length+'</b><span>Músicas e álbuns enviados</span></div><div><b>'+fmtN(dl)+'</b><span>Downloads</span></div><div><b>'+vids.length+'</b><span>Vídeos no YouTube</span></div><div><b>'+fmtN(views)+'</b><span>Visualizações</span></div><div><b>'+fmtN(sg)+'</b><span>Seguidores</span></div><div><b>'+posts.length+'</b><span>Publicações</span></div><div><b>'+fmtN(pos)+'</b><span>Reações positivas</span></div><div><b>'+fmtN(neg)+'</b><span>Reações negativas</span></div></div>';
+ h+='<h2>Seguidores</h2><div class="lockbox"><p>'+(sg>=MINSEG?'<b>Já podes publicar.</b> Tens '+fmtN(sg)+' seguidores.':'Tens '+fmtN(sg)+' seguidores. Faltam '+fmtN(MINSEG-sg)+' para poderes publicar.')+'</p>'+pbar(sg,Math.max(MINSEG,mst(sg)))+'</div>';
+ h+='<h2>As minhas músicas no site</h2>';
+ h+=songs.length?'<div class="atw"><table class="at"><thead><tr><th>Título</th><th>Tipo</th><th>Género</th><th>Download</th><th>Downloads</th></tr></thead><tbody>'+songs.map(function(x){var n=x.dl||0;return '<tr><td>'+S(x.t)+'</td><td>'+(x.al?'Álbum':'Single')+'</td><td>'+S(x.gn)+'</td><td>'+(x.url?'Disponível':'Sem link')+'</td><td>'+pcell(n,mst(n))+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="empty">Ainda não enviaste músicas nem álbuns. Usa "Adicionar música" no menu Ver Mais.</p>';
+ h+='<h2>Os meus vídeos no YouTube</h2>';
+ h+=vids.length?'<div class="atw"><table class="at"><thead><tr><th>Título</th><th>Duração</th><th>YouTube</th><th>Visualizações</th></tr></thead><tbody>'+vids.map(function(v){var n=pv(v.v);return '<tr><td>'+S(v.t)+'</td><td>'+S(v.d)+'</td><td>'+(ytId(v.yt)?'<a href="https://www.youtube.com/watch?v='+ytId(v.yt)+'" target="_blank" rel="noopener">Abrir</a>':'Sem link')+'</td><td>'+pcell(n,mst(n))+'</td></tr>'}).join('')+'</tbody></table></div><p class="hint">As visualizações são as registadas no Aio Music e atualizadas pela administração.</p>':'<p class="empty">Ainda não há vídeos associados ao teu nome. A administração associa os teus vídeos do YouTube.</p>';
+ h+='<h2>Publicações e reações</h2><div class="rxc">'+RX.map(function(r){return '<span>'+r[0]+' '+r[1]+': <b>'+fmtN(c[r[0]])+'</b></span>'}).join('')+'</div>';
+ h+=tot?'<p><b>'+Math.round(pos/tot*100)+'%</b> positivas · <b>'+Math.round(neg/tot*100)+'%</b> negativas</p><div class="split" aria-hidden="true"><i style="width:'+(pos/tot*100)+'%;background:#0a8f5b"></i><i style="width:'+(neg/tot*100)+'%;background:#d62424"></i></div>':'<p class="empty">Ainda não há reações nas tuas publicações.</p>';
+ if(posts.length){h+='<div class="atw"><table class="at"><thead><tr><th>Publicação</th><th>Positivas</th><th>Negativas</th><th>Total</th></tr></thead><tbody>'+posts.map(function(p){var cc=rxc([p]),a=0,b=0;RX.forEach(function(r){if(r[2])b+=cc[r[0]];else a+=cc[r[0]]});return '<tr><td>'+S(p.t)+'</td><td>'+fmtN(a)+'</td><td>'+fmtN(b)+'</td><td>'+fmtN(a+b)+'</td></tr>'}).join('')+'</tbody></table></div>'}
+ else h+='<p class="empty">Ainda não fizeste publicações.</p>';
+ return h}
+function segForm(i){var a=ACC[i];if(!a)return;modal('<form id="fas" data-i="'+i+'"><h3>Seguidores de '+S(a.n)+'</h3><div class="fgrid">'+fld('Número de seguidores','<input name="s" type="number" min="0" step="1" required value="'+seg(a)+'">',1)+'</div><p class="vm-note">Para publicar são precisos '+MINSEG+' seguidores.</p><button class="newp" type="submit" style="width:100%">Guardar</button></form>')}
+function isAdm(u){return !!u&&(ADMINS||[]).indexOf(u.e)>-1}
+function dataSv(){try{localStorage.setItem(DK,JSON.stringify({T:T.map(function(x){var y=Object.assign({},x);if(y.url&&String(y.url).indexOf("blob:")===0)y.url="";return y}),A:ARTISTS,V:VIDS,E:EV,F:FUNC,N:N.filter(function(n){return n.adm})}))}catch(x){showToast("Sem espaço para guardar tudo neste navegador. Usa imagens mais pequenas.")}}
+try{var _d=JSON.parse(localStorage.getItem(DK)||"null");if(_d){if(_d.T)T=_d.T;if(_d.A)ARTISTS=_d.A;if(_d.V)VIDS=_d.V;if(_d.E)EV=_d.E;if(_d.F)FUNC=_d.F;(_d.N||[]).forEach(function(n){N.unshift(n)})}}catch(x){}
+function addAutoNotice(id,title,when,href,kind){if(N.some(function(n){return n.id===id}))return false;N.unshift({id:id,t:title,w:when||"agora",h:href||"#",kind:kind||"Novidade"});return true}
+function refreshAutoNotifications(){if(typeof EV==="undefined")return;var changed=false;
+ EV.slice(0,3).forEach(function(e,i){changed=addAutoNotice("event-"+i,"Novo evento: "+e.t,"em breve","#perfil","Novidade")||changed});
+ T.slice(0,4).forEach(function(t,i){changed=addAutoNotice("track-"+i,"Novo "+(t.al?"álbum":"lançamento")+": "+t.t,"recentemente","#"+t.g,"Novidade")||changed});
+ VIDS.slice(0,3).forEach(function(v,i){changed=addAutoNotice("video-"+i,"Vídeo em destaque: "+v.t,"recentemente","#videos","Destaque")||changed});
+ P.filter(function(f){return f.ing}).slice(0,5).forEach(function(f){
+  EV.filter(function(e){return e.by===f.n}).slice(0,2).forEach(function(e,j){changed=addAutoNotice("follow-event-"+f.n+"-"+j,f.n+" publicou: "+e.t,"recentemente","#perfil","A seguir")||changed});
+  T.filter(function(t){return t.a===f.n}).slice(0,2).forEach(function(t,j){changed=addAutoNotice("follow-track-"+f.n+"-"+j,f.n+" lançou: "+t.t,"recentemente","#"+t.g,"A seguir")||changed});
+ });
+ if(changed){try{dataSv()}catch(x){}}
+}
+refreshAutoNotifications();
+function reidx(){VIDS.forEach(function(v,k){v.i=k})}reidx();
+function admNotify(kind,title,by){if(!isAdm(cu())){N.unshift({t:"Novo envio ("+kind+"): "+title+(by?" — "+by:""),w:"agora",h:"#admin",adm:1});try{renderNt()}catch(x){}}dataSv()}
+function admBtn(k,i){return canDo(k)?'<p style="margin:0 0 8px"><button class="sm" data-adm="'+k+'" data-i="'+i+'">Editar</button></p>':''}
+function admBar(t){if(!isAdm(cu()))return"";return '<p>'+(t==="artistas"?'<button class="newp" data-adm="adda">Adicionar artista</button>':t==="videos"?'<button class="newp" data-adm="addv">Adicionar vídeo</button>':'<button class="newp" data-f="song">Adicionar música</button> <button class="ghostb" data-f="album">Adicionar álbum</button>')+'</p>'}
+function gsel(sel){return '<select name="g">'+G.map(function(g){return '<option value="'+g.id+'"'+(g.id===sel?' selected':'')+'>'+g.n+'</option>'}).join('')+'</select>'}
+function adminPage(){var u=cu();
+ if(!u)return '<section class="ph"><div><h1>Área administrativa</h1><p>Entra com uma conta de administrador para continuar.</p><p><button class="newp" data-auth="in">Entrar</button></p></div></section>';
+ if(!isAdm(u))return '<section class="ph"><div><h1>Acesso restrito</h1><p>Esta conta não tem permissão de administrador.</p></div></section>';
+ var tabs=[["res","Resumo"],["mus","Músicas e álbuns"],["art","Artistas"],["vid","Vídeos"],["usr","Utilizadores"],["fun","Funcionários"],["pub","Publicações"],["msg","Mensagem"]];
+ var tb='<div class="ptabs">'+tabs.map(function(t){return '<button class="ptab'+(atab===t[0]?' on':'')+'" data-adm="tab" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>';
+ var f=q.value.trim().toLowerCase(),body="";
+ function tbl(h,rows,emp){return rows.length?'<div class="atw"><table class="at"><thead><tr>'+h.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>':'<p class="empty">'+emp+'</p>'}
+ function act(e,d){return '<td style="white-space:nowrap"><button class="sm" data-adm="'+e[0]+'" data-i="'+e[1]+'">Editar</button><button class="sm del" data-adm="'+d[0]+'" data-i="'+d[1]+'">Eliminar</button></td>'}
+ if(atab==="res"){var al=T.filter(function(x){return x.al}).length;
+  body='<div class="ast"><div><b>'+(T.length-al)+'</b><span>Músicas</span></div><div><b>'+al+'</b><span>Álbuns</span></div><div><b>'+T.filter(function(x){return x.mine}).length+'</b><span>Enviados por utilizadores</span></div><div><b>'+ARTISTS.length+'</b><span>Artistas</span></div><div><b>'+VIDS.length+'</b><span>Vídeos</span></div><div><b>'+ACC.length+'</b><span>Utilizadores</span></div><div><b>'+FUNC.length+'</b><span>Funcionários</span></div><div><b>'+EV.length+'</b><span>Publicações</span></div><div><b>'+T.filter(function(x){return !x.url}).length+'</b><span>Sem link de download</span></div></div><p class="empty">Usa os separadores para editar tudo. Nas páginas Artistas, Músicas e Vídeos, cada card também tem um botão Editar. Os envios dos utilizadores chegam ao sino de notificações.</p><p><button class="ghostb" data-adm="reset">Repor dados de exemplo</button></p>';
+ }else if(atab==="mus"){
+  var rows=[];T.forEach(function(x,i){if(f&&(x.t+x.a+x.gn).toLowerCase().indexOf(f)<0)return;rows.push('<tr><td>'+S(x.t)+'</td><td>'+S(x.a)+'</td><td>'+S(x.gn)+'</td><td>'+(x.al?'Álbum':'Single')+'</td><td>'+S(x.y)+'</td><td>'+(x.url?'Sim':'Não')+'</td><td>'+(x.mine?'Enviado':'Catálogo')+'</td>'+act(["edt",i],["delt",i])+'</tr>')});
+  body='<h2>Músicas e álbuns ('+rows.length+')</h2>'+admBar("musicas")+tbl(["Título","Artista","Género","Tipo","Ano","Link","Origem","Ações"],rows,"Nada encontrado.");
+ }else if(atab==="art"){
+  var ra=[];ARTISTS.forEach(function(a,i){if(f&&(a.n+a.g).toLowerCase().indexOf(f)<0)return;ra.push('<tr><td>'+S(a.n)+'</td><td>'+S(a.g)+'</td><td>'+S(a.f)+'</td>'+act(["eda",i],["dela",i])+'</tr>')});
+  body='<h2>Artistas ('+ra.length+')</h2>'+admBar("artistas")+tbl(["Nome","Género","Seguidores","Ações"],ra,"Nada encontrado.");
+ }else if(atab==="vid"){
+  var rv=[];VIDS.forEach(function(v,i){if(f&&(v.t+v.a).toLowerCase().indexOf(f)<0)return;rv.push('<tr><td>'+S(v.t)+'</td><td>'+S(v.a)+'</td><td>'+S(v.v)+'</td><td>'+S(v.d)+'</td><td>'+(ytId(v.yt)?'Sim':'Não')+'</td>'+act(["edv",i],["delv",i])+'</tr>')});
+  body='<h2>Vídeos ('+rv.length+')</h2>'+admBar("videos")+tbl(["Título","Artista","Visualizações","Duração","YouTube","Ações"],rv,"Ainda não há vídeos.");
+ }else if(atab==="usr"){
+  var ru=[];ACC.forEach(function(a,i){if(f&&(a.n+a.e+a.u).toLowerCase().indexOf(f)<0)return;ru.push('<tr><td>'+S(a.n)+'</td><td>'+S(a.e)+'</td><td>@'+S(a.u)+'</td><td>'+(isAdm(a)?'Administrador':'Utilizador')+'</td><td>'+(isAdm(a)?'—':seg(a).toLocaleString("pt-PT"))+'</td><td>'+(isAdm(a)?'—':'<button class="sm" data-adm="edu" data-i="'+i+'">Seguidores</button><button class="sm del" data-adm="delu" data-i="'+i+'">Eliminar</button>')+'</td></tr>')});
+  body='<h2>Utilizadores ('+ru.length+')</h2>'+tbl(["Nome","E-mail","Utilizador","Perfil","Seguidores","Ações"],ru,"Ainda não há utilizadores inscritos.");
+ }else if(atab==="fun"){
+  var rf=[];FUNC.forEach(function(x,i){if(f&&(x.n+x.c+x.e).toLowerCase().indexOf(f)<0)return;rf.push('<tr><td>'+S(x.n)+'</td><td>'+S(x.c)+'</td><td>'+S(x.e)+'</td><td>'+S(x.t)+'</td><td>'+kz(x.s)+'</td><td>'+S(x.d)+'</td><td><button class="sm del" data-adm="delf" data-i="'+i+'">Eliminar</button></td></tr>')});
+  body='<h2>Funcionários ('+rf.length+')</h2><p><button class="newp" data-adm="addf">Registar funcionário</button></p>'+tbl(["Nome","Cargo","E-mail","Telefone","Salário","Registado em","Ações"],rf,"Ainda não há funcionários registados.");
+ }else if(atab==="pub"){
+  var rp=EV.map(function(e,i){return '<tr><td>'+S(e.k)+'</td><td>'+S(e.t)+'</td><td>'+S(e.d)+'</td><td>'+S(e.l)+'</td><td><button class="sm del" data-adm="dele" data-i="'+i+'">Eliminar</button></td></tr>'});
+  body='<h2>Publicações ('+rp.length+')</h2>'+tbl(["Tipo","Título","Data","Local","Ações"],rp,"Ainda não há publicações.");
+ }else{
+  body='<h2>Enviar mensagem ao sininho</h2><p class="hint">A mensagem aparecerá no painel de notificações dos utilizadores.</p><form id="fan"><div class="fgrid">'+fld('Mensagem','<input name="t" required maxlength="120" placeholder="Escreve a mensagem para os utilizadores">',1)+fld('Ligação (opcional, ex.: #kuduro)','<input name="h" placeholder="#">',1)+'</div><p><button class="newp" type="submit">Enviar ao sininho</button></p></form><h2>Mensagens recentes</h2>'+tbl(["Mensagem","Quando"],N.map(function(n){return '<tr><td>'+S(n.t)+'</td><td>'+S(n.w)+(n.adm?' · só admin':'')+'</td></tr>'}),"Sem notificações.");
+ }
+ return '<div class="admh"><h1>Área administrativa</h1><span class="admtag">Administrador</span></div>'+tb+body}
+function admAsk(msg,fn){ADEL=fn;modal('<form id="fac"><h3>Confirmar</h3><p>'+msg+'</p><button class="newp" type="submit" style="width:100%">Eliminar</button></form>')}
+function trackForm(i){var x=T[i];modal('<form id="fat" data-i="'+i+'"><h3>Editar '+(x.al?'álbum':'música')+'</h3><div class="fgrid">'+fld('Título','<input name="t" required value="'+S(x.t)+'">',1)+fld('Artista','<input name="a" required value="'+S(x.a)+'">')+fld('Género',gsel(x.g))+fld('Tipo','<select name="kind"><option value="single"'+(x.al?'':' selected')+'>Single</option><option value="album"'+(x.al?' selected':'')+'>Álbum</option></select>')+fld('Formato','<input name="fmt" value="'+S(x.fmt)+'">')+fld('Qualidade','<input name="q" value="'+S(x.q)+'">')+fld('Lançamento','<input name="y" value="'+S(x.y)+'">')+fld('Tamanho','<input name="sz" value="'+S(x.sz)+'">')+fld('Faixas (uma por linha, para álbuns)','<textarea name="tr" rows="4">'+S((x.tr||[]).join("\n"))+'</textarea>',1)+fld('Link de download','<input name="url" type="url" placeholder="https://" value="'+S(x.url&&String(x.url).indexOf("blob:")<0?x.url:"")+'">',1)+fld('Nova capa (opcional)','<input name="cover" type="file" accept="image/*">',1)+'</div><button class="newp" type="submit" style="width:100%">Guardar</button></form>')}
+function funcForm(){modal('<form id="faf"><h3>Registar funcionário</h3><div class="fgrid">'+fld('Nome completo','<input name="n" required autocomplete="off">',1)+fld('Cargo','<input name="c" required list="fcl" placeholder="ex.: Moderador"><datalist id="fcl"><option value="Moderador"><option value="Gestor de conteúdo"><option value="Suporte"><option value="Financeiro"></datalist>')+fld('Telefone','<input name="t" type="tel" inputmode="tel" autocomplete="off">')+fld('E-mail corporativo (@'+CORP+')','<input name="e" type="email" required autocapitalize="none" autocomplete="off" placeholder="nome@'+CORP+'">',1)+fld('Salário (Kz)','<input name="s" type="number" min="0" step="1" required inputmode="numeric">',1)+fld('Senha','<input name="p" type="password" required minlength="6" autocomplete="new-password">')+fld('Confirmar senha','<input name="p2" type="password" required minlength="6" autocomplete="new-password">')+'</div><p class="ferr" id="aerr" role="alert"></p><button class="newp" type="submit" style="width:100%">Registar</button></form>')}
+function artistForm(i){var x=i<0?{n:"",g:G[0].n,f:"",d:"",wa:"",ig:"",yt:"",em:""}:ARTISTS[i],gid=(G.filter(function(g){return g.n===x.g})[0]||G[0]).id;modal('<form id="faa" data-i="'+i+'"><h3>'+(i<0?'Adicionar':'Editar')+' artista</h3><div class="fgrid">'+fld('Nome','<input name="n" required value="'+S(x.n)+'">',1)+fld('Género',gsel(gid))+fld('Seguidores','<input name="f" value="'+S(x.f)+'" placeholder="ex.: 1,2 M">')+fld('Descrição','<textarea name="d" rows="3">'+S(x.d)+'</textarea>',1)+fld('WhatsApp (link)','<input name="wa" value="'+S(x.wa)+'">',1)+fld('Instagram (link)','<input name="ig" value="'+S(x.ig)+'">',1)+fld('YouTube (link)','<input name="yt" value="'+S(x.yt)+'">',1)+fld('E-mail','<input name="em" value="'+S(x.em)+'">',1)+fld('Nova foto (opcional)','<input name="img" type="file" accept="image/*">',1)+'</div><button class="newp" type="submit" style="width:100%">Guardar</button></form>')}
+function videoForm(i){var x=i<0?{t:"",a:"",v:"0",d:"0:00",yt:""}:VIDS[i];modal('<form id="fav" data-i="'+i+'"><h3>'+(i<0?'Adicionar':'Editar')+' vídeo</h3><div class="fgrid">'+fld('Título','<input name="t" required value="'+S(x.t)+'">',1)+fld('Artista','<input name="a" required list="aal" value="'+S(x.a)+'"><datalist id="aal">'+ARTISTS.map(function(a){return '<option value="'+S(a.n)+'">'}).join('')+'</datalist>',1)+fld('Visualizações','<input name="v" value="'+S(x.v)+'">')+fld('Duração','<input name="d" value="'+S(x.d)+'" placeholder="3:45">')+fld('Link do YouTube','<input name="yt" value="'+S(x.yt)+'" placeholder="https://youtu.be/...">',1)+'</div><button class="newp" type="submit" style="width:100%">Guardar</button></form>')}
+app.addEventListener("click",function(e){var b=e.target.closest("[data-adm]");if(!b)return;var k=b.getAttribute("data-adm");if(!canDo(k))return;var i=+b.getAttribute("data-i"),y=window.scrollY;
+ if(k==="tab"){atab=b.getAttribute("data-t")}
+ else if(k==="edt"){trackForm(i);return}
+ else if(k==="eda"){artistForm(i);return}
+ else if(k==="adda"){artistForm(-1);return}
+ else if(k==="edu"){segForm(i);return}
+ else if(k==="addf"){funcForm();return}
+ else if(k==="delf"){var fu=FUNC[i];admAsk('Eliminar o funcionário “'+S(fu.n)+'”?',function(){FUNC.splice(FUNC.indexOf(fu),1);dataSv()});return}
+ else if(k==="edv"){videoForm(i);return}
+ else if(k==="addv"){videoForm(-1);return}
+ else if(k==="reset"){admAsk('Repor todos os dados de exemplo? Perdes as edições de músicas, artistas, vídeos e publicações.',function(){try{localStorage.removeItem(DK)}catch(x){}location.reload()});return}
+ else if(k==="delt"){var t=T[i];admAsk('Eliminar “'+S(t.t)+'”?',function(){T.splice(T.indexOf(t),1);dataSv()});return}
+ else if(k==="dela"){var a=ARTISTS[i];admAsk('Eliminar o artista “'+S(a.n)+'”?',function(){ARTISTS.splice(ARTISTS.indexOf(a),1);dataSv()});return}
+ else if(k==="delv"){var vv=VIDS[i];admAsk('Eliminar o vídeo “'+S(vv.t)+'”?',function(){VIDS.splice(VIDS.indexOf(vv),1);reidx();dataSv()});return}
+ else if(k==="delu"){var c=ACC[i];admAsk('Eliminar a conta de '+S(c.n)+' ('+S(c.e)+')?',function(){ACC.splice(ACC.indexOf(c),1);if(ME===c.e){ME=""}sv();paintAv()});return}
+ else if(k==="dele"){var v=EV[i];admAsk('Eliminar a publicação “'+S(v.t)+'”?',function(){EV.splice(EV.indexOf(v),1);dataSv()});return}
+ render();window.scrollTo(0,y)});
+function admDone(msg){dataSv();vmClose();var y=window.scrollY;render();window.scrollTo(0,y);showToast(msg)}
+document.addEventListener("submit",async function(e){var f=e.target,id=f.id;
+ if(id==="fac"){e.preventDefault();var fn=ADEL;ADEL=null;vmClose();if(fn){fn();var y=window.scrollY;render();window.scrollTo(0,y);showToast("Eliminado.")}return}
+ if(id==="fat"){e.preventDefault();if(!canDo("edt"))return;var d=new FormData(f),x=T[+f.getAttribute("data-i")],g=gi(d.get("g")),al=d.get("kind")==="album",tr=String(d.get("tr")||"").split("\n").map(function(z){return z.trim()}).filter(Boolean),cv=f.querySelector("[name=cover]").files[0];
+  x.t=String(d.get("t")).trim();x.a=String(d.get("a")).trim();x.g=g.id;x.gn=g.n;x.c=g.c;x.al=al;x.fmt=d.get("fmt");x.q=d.get("q");x.y=d.get("y");x.sz=d.get("sz");x.tr=al&&tr.length?tr:null;x.url=String(d.get("url")||"").trim();
+  if(cv)shrink(cv,function(r){if(r)x.img=r;admDone("Guardado.")});else admDone("Guardado.");return}
+ if(id==="faa"){e.preventDefault();if(!isAdm(cu()))return;var d2=new FormData(f),i2=+f.getAttribute("data-i"),g2=gi(d2.get("g")),im=f.querySelector("[name=img]").files[0],a2;
+  if(i2<0){a2={n:"",g:"",c:g2.c,f:"",d:"",img:"",wa:"",ig:"",yt:"",em:""};ARTISTS.unshift(a2);ART_ORD=null}else a2=ARTISTS[i2];
+  var old=a2.n,nn=String(d2.get("n")).trim();
+  if(old&&old!==nn){T.forEach(function(z){if(z.a===old)z.a=nn});VIDS.forEach(function(z){if(z.a===old)z.a=nn})}
+  a2.n=nn;a2.g=g2.n;a2.c=g2.c;a2.f=d2.get("f");a2.d=d2.get("d");a2.wa=d2.get("wa");a2.ig=d2.get("ig");a2.yt=d2.get("yt");a2.em=d2.get("em");ART_ORD=null;
+  if(im)shrink(im,function(r){if(r)a2.img=r;admDone("Guardado.")});else admDone("Guardado.");return}
+ if(id==="fav"){e.preventDefault();if(!canDo("edv")||(+f.getAttribute("data-i")<0&&!isAdm(cu())))return;var d3=new FormData(f),i3=+f.getAttribute("data-i"),v3;
+  if(i3<0){var ar=ARTISTS.filter(function(z){return z.n===String(d3.get("a")).trim()})[0];v3={i:VIDS.length,c:(ar?ar.c:G[VIDS.length%G.length].c)};VIDS.push(v3)}else v3=VIDS[i3];
+  v3.t=String(d3.get("t")).trim();v3.a=String(d3.get("a")).trim();v3.v=String(d3.get("v")||"0");v3.d=String(d3.get("d")||"0:00");v3.yt=String(d3.get("yt")||"").trim();reidx();admDone("Guardado.");return}
+ if(id==="faf"){e.preventDefault();var d5=new FormData(f),em5=String(d5.get("e")||"").trim().toLowerCase(),er5=document.getElementById("aerr"),p5=String(d5.get("p")||"");
+  if(em5.slice(-(CORP.length+1))!=="@"+CORP||em5.length<=CORP.length+1){er5.textContent="Usa o e-mail corporativo (nome@"+CORP+").";return}
+  if(FUNC.some(function(z){return z.e===em5})||ACC.some(function(z){return z.e===em5})){er5.textContent="Este e-mail já está registado.";return}
+  if(p5.length<6){er5.textContent="A senha deve ter pelo menos 6 caracteres.";return}
+  if(p5!==String(d5.get("p2")||"")){er5.textContent="A confirmação da senha não coincide.";return}
+  var sal=Number(d5.get("s"));if(!isFinite(sal)||sal<0){er5.textContent="Indica um salário válido.";return}
+  var ph5;try{ph5=await hp(p5)}catch(x){er5.textContent="Este navegador não permite guardar a senha.";return}
+  FUNC.unshift({n:String(d5.get("n")).trim(),c:String(d5.get("c")).trim(),e:em5,t:String(d5.get("t")||"").trim(),s:sal,ph:ph5,d:new Date().toLocaleDateString("pt-PT")});atab="fun";admDone("Funcionário registado.");return}
+ if(id==="faef"){e.preventDefault();var d6=new FormData(f),u6=fcu(),er6=document.getElementById("aerr");if(!u6){vmClose();return}
+  var np=String(d6.get("p")||""),nm=String(d6.get("n")).trim();if(!nm){er6.textContent="Indica o teu nome.";return}
+  if(np){var po=String(d6.get("po")||"");if(!po){er6.textContent="Indica a senha atual para mudar a senha.";return}
+   var h6;try{h6=await hp(po)}catch(x){er6.textContent="Este navegador não permite alterar a senha.";return}
+   if(h6!==u6.ph){er6.textContent="A senha atual está incorreta.";return}
+   if(np.length<6){er6.textContent="A nova senha deve ter pelo menos 6 caracteres.";return}
+   if(np!==String(d6.get("p2")||"")){er6.textContent="A confirmação da nova senha não coincide.";return}
+   try{u6.ph=await hp(np)}catch(x){er6.textContent="Este navegador não permite alterar a senha.";return}}
+  u6.n=nm;paintAv();admDone(np?"Nome e senha atualizados.":"Nome atualizado.");return}
+ if(id==="fas"){e.preventDefault();if(!isAdm(cu()))return;var a7=ACC[+f.getAttribute("data-i")];if(a7){var n7=Math.floor(Number(new FormData(f).get("s")));a7.fol=isFinite(n7)&&n7>=0?n7:0;sv()}admDone("Seguidores atualizados.");return}
+ if(id==="fan"){e.preventDefault();var d4=new FormData(f);N.unshift({t:String(d4.get("t")).trim(),w:"agora",h:String(d4.get("h")||"").trim()||"#",kind:"Admin"});renderNt();f.reset();render();showToast("Notificação enviada.")}});
+function render(){
+ refreshAutoNotifications();
+ var h=(location.hash||"#").slice(1),g=gi(h),html="";
+ document.body.setAttribute("data-g",g?g.id:"home");
+ pills.innerHTML=pillsHtml(g?g.id:"");
+ if(g){document.title=g.n+" – Aio Music";
+  var L=T.filter(function(x){return x.g===g.id});
+  html='<section class="banner" style="background:linear-gradient(135deg,'+g.c[0]+','+g.c[1]+')"><h1>'+g.n+'</h1><p>'+genrePhrase(g.id)+'</p></section><h2>Artistas</h2>'+artists(L)+'<h2>Músicas</h2>'+tracks(L);
+ }else if(h==="artistas"){document.title="Artistas – Aio Music";html='<h2>Artistas</h2>'+admBar("artistas")+artistCards();
+ }else if(h==="musicas"){document.title="Músicas – Aio Music";html='<h2>Todas as músicas</h2>'+admBar("musicas")+tracks(T);
+ }else if(h==="videos"){document.title="Vídeos – Aio Music";html='<h2>Vídeos</h2>'+admBar("videos")+(VIDS.length?'<div class="vids">'+VIDS.map(function(v){return vidCard(v,0)}).join('')+'</div>':'<p class="empty">Ainda não há vídeos publicados. Aqui vão aparecer os videoclipes dos artistas.</p>');
+ }else if(h==="progresso"){document.title="Progresso – Aio Music";html=progressPage();}else if(h==="funcionario"){document.title="Funcionário – Aio Music";html=funcPage();}else if(h==="admin"){document.title="Administração – Aio Music";html=adminPage();}else if(h==="perfil"){document.title="Perfil – Aio Music";html=profilePage();}else if(h==="sobre"){document.title="Sobre – Aio Music";html='<section class="banner"><h1>Sobre o Aio Music</h1><p>O Aio Music é o lugar onde se publica e se descarrega música angolana, por estilo. Cada estilo tem a sua própria página, com os artistas e as músicas que o definem.</p></section>';
+ }else{document.title="Aio Music – Música angolana";
+  html='<section class="banner" style="background:#000"><h1>Toda a música angolana, por estilo</h1><p>'+homePhrase()+'</p></section><h2>Estilos</h2><div class="genres">'+G.map(function(x){return '<a class="gcard" href="#'+x.id+'" data-gcopy="'+x.id+'" style="background:linear-gradient(135deg,'+x.c[0]+','+x.c[1]+')"><span>'+x.n+'</span><small>'+esc(genrePhrase(x.id).split(".")[0])+'</small></a>'}).join("")+'</div><h2>Lançamentos</h2>'+tracks(T.filter(function(x,i){return i%4===0}))+'<hr class="bar">'+rankings()+'<hr class="bar">'+topVideos();}
+ app.innerHTML=html;app.querySelectorAll(".artists").forEach(function(a){var s=a.innerHTML;a.innerHTML='<div class="atrack">'+'<div class="aset">'+s+'</div><div class="aset" aria-hidden="true">'+s+'</div><div class="aset" aria-hidden="true">'+s+'</div></div>'});window.scrollTo(0,0);
+}
+function rerender(){var y=window.scrollY;var s=app.querySelector(".tracks,.empty");render();window.scrollTo(0,y)}
+window.addEventListener("hashchange",function(){pg=1;ART_ORD=null;render()});
+q.addEventListener("input",function(){pg=1;var y=window.scrollY;render();window.scrollTo(0,y)});
+document.getElementById("searchForm").addEventListener("submit",function(e){e.preventDefault();pg=1;var y=window.scrollY;render();window.scrollTo(0,y);q.focus()});
+var toast=document.getElementById("toast"),tt;function showToast(m){toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("on")},2800)}
+app.addEventListener("click",function(e){var ev=e.target.closest(".evx");if(ev){EV.splice(+ev.getAttribute("data-e"),1);var y2=window.scrollY;render();window.scrollTo(0,y2);return}var pt=e.target.closest(".ptab");if(pt){ptab=pt.getAttribute("data-t");var y0=window.scrollY;render();window.scrollTo(0,y0);return}var fw=e.target.closest(".fw");if(fw){var fk=P[+fw.getAttribute("data-k")];fk.ing=!fk.ing;var y1=window.scrollY;render();window.scrollTo(0,y1);return}var ct=e.target.closest(".ct");if(ct){var cu=ct.getAttribute("data-u");if(cu)window.open(cu,"_blank","noopener");else showToast("O contacto de "+ct.getAttribute("data-a")+" ainda não foi adicionado.");return}var vb=e.target.closest(".vid");if(vb){openVideo(+vb.getAttribute("data-v"));return}var pgb=e.target.closest(".pager button");if(pgb){if(!pgb.disabled){pg=+pgb.getAttribute("data-p");render();var tr=app.querySelector(".tracks,.agrid");if(tr)tr.scrollIntoView()}return}var p=e.target.closest(".prof");if(p){showToast("Perfil do artista em breve.");return}var c=e.target.closest(".album");if(c&&!e.target.closest(".dl,[data-adm]")){c.classList.toggle("flip");return}var b=e.target.closest(".dl");if(!b)return;var t=T[+b.getAttribute("data-i")];
+ if(t.url){t.dl=(t.dl||0)+1;dataSv();var a=document.createElement("a");a.href=t.url;a.download="";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();return}
+ toast.textContent="O link de download de “"+t.t+"” ainda não foi adicionado.";toast.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("on")},2800)});
+var mb=document.getElementById("mb"),mn=document.getElementById("mn");
+mb.addEventListener("click",function(){var o=mn.classList.toggle("on");mb.setAttribute("aria-expanded",o)});
+mn.addEventListener("click",function(){mn.classList.remove("on");mb.setAttribute("aria-expanded","false")});
+function mnClose(){mn.classList.remove("on");mb.setAttribute("aria-expanded","false")}
+document.addEventListener("click",function(e){if(!e.target.closest(".more"))mnClose()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")mnClose()});
+restoreSupabaseSession();
+render();
+})();
+</script>
+</body>
+</html>
