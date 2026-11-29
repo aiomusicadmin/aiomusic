@@ -22,6 +22,7 @@
     footer { margin-top: 28px; border-top: 1px solid #e5e5ea; padding-top: 14px; color: #666; font-size: 13px; text-align: center; }
     @media (max-width: 600px) { main { margin: 0; border-radius: 0; min-height: 100vh; padding: 22px 18px; } }
   </style>
+<style id="anti-copia-css">body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}</style>
 </head>
 <body>
   <main>
@@ -91,7 +92,7 @@
     <h2>15. Legislação Aplicável</h2>
     <p>Os presentes Termos e Condições regem-se pelas leis da República de Angola, sendo o foro dos tribunais angolanos competente para dirimir qualquer litígio decorrente da sua interpretação ou aplicação.</p>
 
-    <footer><a href="politica-de-privacidade.html">Política de Privacidade</a> • © <span id="ano-atual">2026</span> Aio Music • Aio Studio</footer>
+    <footer><a href="politica-de-privacidade.html">Política de Privacidade</a> • © <span id="ano-atual">2026</span> Aio Music • Aio Studio<br>Todos os direitos reservados. É proibida a cópia ou reprodução.</footer>
   </main>
   <script>
     (function () {
@@ -103,5 +104,13 @@
       if (ano) ano.textContent = d.getFullYear();
     })();
   </script>
+<script id="anti-copia">
+(function(){
+var y=new Date().getFullYear();["sfYear","ano-atual"].forEach(function(i){var e=document.getElementById(i);if(e)e.textContent=y});
+function ok(t){return t&&t.closest&&t.closest("input,textarea,select,[contenteditable='true']")}
+["copy","cut","contextmenu","dragstart","selectstart"].forEach(function(n){document.addEventListener(n,function(e){if(!ok(e.target))e.preventDefault()},true)});
+document.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&/^[cxasu]$/i.test(e.key)&&!ok(e.target))e.preventDefault()},true);
+})();
+</script>
 </body>
 </html>
