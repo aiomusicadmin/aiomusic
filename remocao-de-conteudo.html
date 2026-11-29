@@ -206,7 +206,8 @@
   function show() { form.hidden = !uid; login.hidden = !!uid; }
   function err(x) {
     var m = String((x && x.message) || x || "");
-    return /aio_trib|tribunal|schema cache|does not exist/i.test(m) ? "O Tribunal ainda não está disponível. Tente mais tarde." : (m || "Não foi possível concluir.");
+    if (/aio_trib|tribunal|schema cache|does not exist|bucket/i.test(m)) { try { console.error("Tribunal:", x); } catch (e) {} return "O Tribunal ainda não está instalado no servidor. O administrador tem de executar o ficheiro TRIBUNAL-INSTALAR-TUDO.sql no Supabase."; }
+    return m || "Não foi possível concluir.";
   }
   sb.auth.getSession().then(function (r) { uid = r.data && r.data.session ? r.data.session.user.id : null; show(); }, function () { uid = null; show(); });
   sb.auth.onAuthStateChange(function (_e, s) { uid = s && s.user ? s.user.id : null; show(); });
