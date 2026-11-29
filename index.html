@@ -582,13 +582,14 @@ img,a{-webkit-user-drag:none}
 .ldot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.ltrack,.ldot{transition:none}}
 .lcard{display:flex;gap:10px;align-items:center;width:100%;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:left}
-.lcv{position:relative;flex:0 0 clamp(110px,46%,180px);width:clamp(110px,46%,180px);aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2));display:flex;align-items:center;justify-content:center;font:800 2rem Archivo,sans-serif;color:#fff}
+.lcv{position:relative;flex:0 0 clamp(84px,36%,130px);width:clamp(84px,36%,130px);aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2));display:flex;align-items:center;justify-content:center;font:800 2rem Archivo,sans-serif;color:#fff}
 .lcv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lbd{position:absolute;left:6px;top:6px;background:#000;color:#fff;border-radius:999px;padding:2px 8px;font:700 .68rem Archivo,sans-serif}
 .lin{min-width:0;flex:1}
-.lin h3{margin:0 0 2px;font:800 1rem Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lar{margin:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lmt{margin:2px 0 10px;color:var(--muted);font-size:.82rem}
+.lin h3{margin:0 0 2px;font:800 1rem Archivo,sans-serif;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.lar{margin:0;font-weight:600;font-size:.9rem;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.lmt{margin:2px 0 10px;color:var(--muted);font-size:.78rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#offb{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#b45309;color:#fff;text-align:center;font:700 .85rem Archivo,sans-serif;padding:8px 12px;display:none}#offb.on{display:block}
 .lin .dl{width:100%;padding:7px 8px;font-size:.8rem}
 </style>
 </head>
@@ -793,23 +794,23 @@ document.addEventListener("click",function(e){var am=e.target.closest("[data-am]
  if(!e.target.closest(".avwrap"))umClose()});
 async function loadRole(user,a){PROF=null;try{var r=await window.aioSupabase.from("profiles").select("role,display_name,username").eq("id",user.id).maybeSingle();if(r.data){a.role=r.data.role||"user";if(r.data.username)a.u=r.data.username;if(r.data.display_name&&!a.n)a.n=r.data.display_name}}catch(x){console.warn("Não foi possível ler o papel",x)}}
 function syncLocalFromSupabase(user,displayName){var em=String(user.email||"").toLowerCase(),meta=user.user_metadata||{},a=ACC.filter(function(z){return z.e===em})[0];if(!a){var base=em.split("@")[0].replace(/[^a-z0-9_]/g,"")||"utilizador",un=base,k=1;while(ACC.some(function(z){return z.u===un}))un=base+(++k);a={e:em,n:displayName||meta.display_name||base,u:un,b:"",img:"",ph:"",supabase_id:user.id};ACC.push(a)}else{a.supabase_id=user.id;if(displayName)a.n=displayName}return a}
-async function restoreSupabaseSession(){try{var r=await window.aioSupabase.auth.getSession(),session=r.data&&r.data.session;if(session&&session.user){var a=syncLocalFromSupabase(session.user);await loadRole(session.user,a);ME=String(session.user.email||"").toLowerCase();FME="";if(a.role==="employee")await loadMyEmployee(session.user,ME);sv();paintAv();render()}}catch(x){console.warn("Sessão Supabase indisponível",x)}}
+async function restoreSupabaseSession(){try{var r=await window.aioSupabase.auth.getSession(),session=r.data&&r.data.session;if(session&&session.user){var a=syncLocalFromSupabase(session.user);await loadRole(session.user,a);ME=String(session.user.email||"").toLowerCase();FME="";if(a.role==="employee")await loadMyEmployee(session.user,ME);sv();paintAv();render()}}catch(x){console.warn("Sessão indisponível",x)}}
 document.addEventListener("submit",async function(e){var f=e.target,er=document.getElementById("aerr");
  if(f.id==="fa"){e.preventDefault();var d=new FormData(f),m=f.getAttribute("data-m"),em=String(d.get("e")).trim().toLowerCase(),pw=String(d.get("p")||""),name=String(d.get("n")||"").trim();
   var fu=FUNC.filter(function(z){return z.e===em&&!z.sid&&z.ph})[0];
   if(fu){var phf;try{phf=await hp(pw)}catch(x){er.textContent="Não foi possível validar esta conta.";return}if(m==="up"){er.textContent="Este e-mail pertence a um funcionário. Entra com a tua senha.";return}if(!fu.ph||fu.ph!==phf){er.textContent="E-mail ou palavra-passe incorretos.";return}var ea=ACC.filter(function(z){return z.e===em})[0];if(!ea){var bu=em.split("@")[0].replace(/[^a-z0-9_]/g,"")||"funcionario",uu=bu,kk=1;while(ACC.some(function(z){return z.u===uu}))uu=bu+(++kk);ea={e:em,n:fu.n,u:uu,b:"",img:"",ph:""};ACC.push(ea)}ea.role="employee";FME=em;ME=em;sv();vmClose();PEND=null;paintAv();showToast("Sessão iniciada.");if((location.hash||"")==="#funcionario")render();else location.hash="#funcionario";return}
   var result;
-  try{result=m==="up"?await window.aioSupabase.auth.signUp({email:em,password:pw,options:{data:{display_name:name}}}):await window.aioSupabase.auth.signInWithPassword({email:em,password:pw})}catch(x){er.textContent="Não foi possível contactar a Supabase.";return}
+  try{result=m==="up"?await window.aioSupabase.auth.signUp({email:em,password:pw,options:{data:{display_name:name}}}):await window.aioSupabase.auth.signInWithPassword({email:em,password:pw})}catch(x){er.textContent=OFFMSG;return}
   if(result.error){er.textContent=result.error.message||"E-mail ou palavra-passe inválidos.";return}
   var su=result.data&&result.data.user;
-  if(!su){er.textContent="A Supabase não devolveu um utilizador válido.";return}
+  if(!su){er.textContent="Não foi possível iniciar sessão. Tenta novamente.";return}
   if(!result.data.session){vmClose();showToast("Conta criada. Confirma o teu e-mail para continuar.");if(needAuth())openAuth("in","Conta criada! Confirma o teu e-mail e depois entra aqui.");return}
   var a=syncLocalFromSupabase(su,name);await loadRole(su,a);ME=em;FME="";if(a.role==="employee"){await loadMyEmployee(su,em);if(fcu()){sv();vmClose();PEND=null;paintAv();showToast("Sessão iniciada.");if((location.hash||"")==="#funcionario")render();else location.hash="#funcionario";return}}sv();var pend=PEND;vmClose();PEND=null;paintAv();showToast(m==="up"?"Conta criada. Bem-vindo, "+a.n+".":"Sessão iniciada.");if(pend){render();openForm(pend);return}if(["#perfil","#admin",perfilHash()].indexOf(location.hash||"")>-1)render();else location.hash=perfilHash();return}
  if(f.id==="fp"){e.preventDefault();var d2=new FormData(f),u=cu(),un2=String(d2.get("u")).trim().toLowerCase().replace(/[^a-z0-9_]/g,"");
   if(!un2){er.textContent="Escolhe um nome de utilizador com letras, números ou _.";return}
   if(ACC.some(function(z){return z.u===un2&&z!==u})){er.textContent="Esse nome de utilizador já existe.";return}
   var nn=String(d2.get("n")).trim(),bb2=String(d2.get("b")||"").trim(),fi=(function(el){return el&&canPhoto(u)?el.files[0]:null})(f.querySelector("[name=img]"));
-  if(u.supabase_id){try{var pr=await window.aioSupabase.from("profiles").update({display_name:nn,username:un2,bio:bb2}).eq("id",u.supabase_id);if(pr.error){er.textContent=pr.error.code==="23505"?"Esse nome de utilizador já existe.":"Não foi possível guardar o perfil: "+pr.error.message;return}}catch(x){er.textContent="Não foi possível contactar a Supabase.";return}}
+  if(u.supabase_id){try{var pr=await window.aioSupabase.from("profiles").update({display_name:nn,username:un2,bio:bb2}).eq("id",u.supabase_id);if(pr.error){er.textContent=pr.error.code==="23505"?"Esse nome de utilizador já existe.":"Não foi possível guardar o perfil: "+(netErr(pr.error)?OFFMSG:pr.error.message);return}}catch(x){er.textContent=OFFMSG;return}}
   u.n=nn;u.u=un2;u.b=bb2;if(String(d2.get("avc"))==="1"){var av2=parseInt(d2.get("av"),10);if(av2>=0&&av2<AVS.length){u.av=av2;if(!fi)u.img=""}}
   function fin(){sv();vmClose();paintAv();render();showToast("Perfil guardado.")}
   var photoUrl=String(d2.get("imgUrl")||"").trim();if(fi||photoUrl)compactImage(fi,photoUrl,true).then(function(img){if(img)u.img=img;fin()}).catch(function(x){if(photoUrl&&x.cors){u.img=photoUrl;fin();showToast("A foto foi guardada por link externo; não pôde ser compactada.")}else er.textContent=x.message||"Não foi possível processar a foto."});else fin()}});
@@ -854,7 +855,7 @@ function shownE(e){return isAdminEmail(e)?"Administrador":e}
 function isAdminEmail(e){e=String(e==null?"":e).trim().toLowerCase();if(!e||e.indexOf("@")<1)return false;if(ADMIN_CACHE[e]===undefined)ADMIN_CACHE[e]=ADMIN_HASHES.indexOf(sha256hex(e))>-1;return ADMIN_CACHE[e]}
 var PROF=null,CLOUD_USER_COUNT=null,CLOUD_USER_COUNT_LOADING=false;
 async function loadCloudUserCount(){if(CLOUD_USER_COUNT!==null||CLOUD_USER_COUNT_LOADING||!window.aioSupabase)return;CLOUD_USER_COUNT_LOADING=true;try{var r=await window.aioSupabase.from("profiles").select("id",{count:"exact",head:true});if(r.error)throw r.error;CLOUD_USER_COUNT=Number(r.count)||0}catch(x){CLOUD_USER_COUNT=ACC.length}finally{CLOUD_USER_COUNT_LOADING=false;if((location.hash||"")==="#admin"||(location.hash||"")==="#progresso")render()}}
-async function loadProfiles(){try{var r=await window.aioSupabase.rpc("admin_list_profiles");if(r.error)throw r.error;PROF=r.data||[]}catch(x){PROF=[];showToast("Não foi possível carregar os utilizadores. Executa o SQL 24 no Supabase.")}if((location.hash||"")==="#admin"||(location.hash||"")==="#progresso")render()}
+async function loadProfiles(){try{var r=await window.aioSupabase.rpc("admin_list_profiles");if(r.error)throw r.error;PROF=r.data||[]}catch(x){PROF=[];showToast(netErr(x)?OFFMSG:"Não foi possível carregar os utilizadores. Tenta novamente.")}if((location.hash||"")==="#admin"||(location.hash||"")==="#progresso")render()}
 async function setRole(id,role){try{var r=await window.aioSupabase.from("profiles").update({role:role}).eq("id",id).select("id,role");if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error("sem permissão");showToast(role==="artist"?"Utilizador promovido a artista.":"Utilizador passou a utilizador normal.")}catch(x){showToast("Não foi possível alterar o papel: "+(x.message||x))}await loadProfiles()}
 var ASQ={mus:"",art:"",vid:"",usr:"",fun:"",pub:""},MYQ="",APH={mus:"Pesquisar músicas e álbuns",art:"Pesquisar artistas",vid:"Pesquisar vídeos",usr:"Pesquisar utilizadores",fun:"Pesquisar funcionários",pub:"Pesquisar publicações"};
 function myCnt(n){return n===1?"1 música ou álbum":n+" músicas e álbuns"}
@@ -866,9 +867,9 @@ var atab="res",ADEL=null,DK="aio_data_v2",FUNC=[];
 function S(v){return esc(String(v==null?"":v))}
 var CORP="aiomusic.ao";
 var FLOAD=false;
-function sbMsg(x){var m=String((x&&(x.message||x.details))||x||"");if(/admin_(create|list|delete)_employee|aio_is_admin|schema cache|does not exist|PGRST202/i.test(m))return "Falta preparar a Supabase. Executa o ficheiro 20-registar-funcionarios.sql no Supabase.";return m||"Erro desconhecido."}
+function sbMsg(x){var m=String((x&&(x.message||x.details))||x||"");if(/admin_(create|list|delete)_employee|aio_is_admin|schema cache|does not exist|PGRST202/i.test(m))return "Falta preparar o registo de funcionários. Executa o ficheiro 20-registar-funcionarios.sql.";return m||"Erro desconhecido."}
 function empRow(r){return {n:r.display_name||"",c:r.job_title||"",e:String(r.email||"").toLowerCase(),t:r.phone||"",s:Number(r.salary_kz)||0,d:r.registered_at?new Date(r.registered_at).toLocaleDateString("pt-PT"):"",sid:r.user_id}}
-async function loadEmployees(){FLOAD=true;try{var r=await window.aioSupabase.rpc("admin_list_employees");if(r.error)throw r.error;var db=(r.data||[]).map(empRow),em={};db.forEach(function(z){em[z.e]=1});FUNC=db.concat(FUNC.filter(function(z){return !z.sid&&!em[z.e]}));dataSv()}catch(x){showToast("Não foi possível ler os funcionários da Supabase. "+sbMsg(x))}if(((location.hash||"")==="#admin"&&(atab==="fun"||atab==="res"))||(location.hash||"")==="#progresso"){var y=window.scrollY;render();window.scrollTo(0,y)}}
+async function loadEmployees(){FLOAD=true;try{var r=await window.aioSupabase.rpc("admin_list_employees");if(r.error)throw r.error;var db=(r.data||[]).map(empRow),em={};db.forEach(function(z){em[z.e]=1});FUNC=db.concat(FUNC.filter(function(z){return !z.sid&&!em[z.e]}));dataSv()}catch(x){showToast(netErr(x)?OFFMSG:"Não foi possível ler os funcionários. "+sbMsg(x))}if(((location.hash||"")==="#admin"&&(atab==="fun"||atab==="res"))||(location.hash||"")==="#progresso"){var y=window.scrollY;render();window.scrollTo(0,y)}}
 async function loadMyEmployee(user,em){try{var r=await window.aioSupabase.from("employee_details").select("job_title,phone,salary_kz,registered_at").eq("user_id",user.id).maybeSingle();var a=ACC.filter(function(z){return z.e===em})[0]||{};var row=empRow(Object.assign({},r.data||{},{user_id:user.id,email:em,display_name:a.n}));FUNC=FUNC.filter(function(z){return z.e!==em});FUNC.unshift(row);FME=em;dataSv();sv()}catch(x){console.warn("Dados do funcionário indisponíveis",x)}}
 function fcu(){return FME?(FUNC.filter(function(z){return z.e===FME})[0]||null):null}
 function kz(n){return n==null||n===""||isNaN(+n)?"—":Number(n).toLocaleString("pt-PT")+" Kz"}
@@ -996,7 +997,10 @@ async function cloudUploadAssets(value){if(typeof value==="string"){if(!/^data:i
  if(value&&typeof value==="object"){var obj={};for(var k in value)if(Object.prototype.hasOwnProperty.call(value,k))obj[k]=await cloudUploadAssets(value[k]);return obj}
  return value}
 async function cloudWrite(payload){if(!cloudCanWrite()){payload=Object.assign({},payload,{T:(payload.T||[]).filter(function(x){return !x.pend||cloudOwn(x)})})}var ready=await cloudUploadAssets(payload),r=await window.aioSupabase.rpc("aio_save_app_state",{p_data:ready});if(r.error)throw r.error;return true}
-function cloudError(x){var now=Date.now();if(now-CLOUD_ERR_AT<12000)return;CLOUD_ERR_AT=now;var m=String((x&&(x.message||x.details))||x||"");if(/aio_app_state|aio_get_app_state|aio_save_app_state|schema cache|does not exist|PGRST202/i.test(m))m="A Supabase ainda não tem a migração do catálogo. Executa o ficheiro 21-catalogo-partilhado-supabase.sql no SQL Editor.";else if(/permission denied|row-level security|violates .*policy/i.test(m))m="Inicia sessão na Supabase com uma conta de administrador ou funcionário para sincronizar o catálogo. ("+m+")";else if(x&&x.code==="42501"&&m)m=m;else m="Falha ao sincronizar com a Supabase: "+m;showToast(m)}
+function netErr(x){var m=String((x&&(x.message||x.details))||x||"");return (typeof navigator!=="undefined"&&navigator.onLine===false)||/failed to fetch|networkerror|network request failed|load failed|fetch failed|ERR_INTERNET|timeout/i.test(m)}
+var OFFMSG="Sem ligação à internet. Verifica a tua rede e tenta novamente.";
+(function(){var b=document.createElement("div");b.id="offb";b.setAttribute("role","status");b.textContent="Estás offline — a mostrar os dados guardados neste dispositivo.";document.body.appendChild(b);function u(){b.classList.toggle("on",navigator.onLine===false)}window.addEventListener("offline",u);window.addEventListener("online",function(){u();try{showToast("Ligação restabelecida.")}catch(e){}});u()})();
+function cloudError(x){var now=Date.now();if(now-CLOUD_ERR_AT<12000)return;CLOUD_ERR_AT=now;if(netErr(x)){showToast("Estás offline. A mostrar os dados guardados neste dispositivo.");return}var m=String((x&&(x.message||x.details))||x||"");if(/aio_app_state|aio_get_app_state|aio_save_app_state|schema cache|does not exist|PGRST202/i.test(m))m="O catálogo partilhado ainda não está preparado. Executa o ficheiro 21-catalogo-partilhado-supabase.sql no SQL Editor.";else if(/permission denied|row-level security|violates .*policy/i.test(m))m="Inicia sessão com uma conta de administrador ou funcionário para sincronizar o catálogo. ("+m+")";else if(x&&x.code==="42501"&&m)m=m;else m="Não foi possível atualizar os dados agora. Tenta novamente mais tarde.";showToast(m)}
 function queueCloudWrite(){if(!CLOUD_READY||!(cloudCanWrite()||cloudIsAuthenticated()))return;CLOUD_DIRTY=true;clearTimeout(CLOUD_TIMER);CLOUD_TIMER=setTimeout(runCloudWrite,700)}
 async function runCloudWrite(){if(!CLOUD_READY||!(cloudCanWrite()||cloudIsAuthenticated())||CLOUD_SAVING)return;CLOUD_SAVING=true;try{while(CLOUD_DIRTY){CLOUD_DIRTY=false;await cloudWrite(cloudPayload());try{localStorage.setItem(CLOUD_MIGRATION_KEY,"1")}catch(x){}}}catch(x){cloudError(x)}finally{CLOUD_SAVING=false;if(CLOUD_DIRTY)queueCloudWrite()}}
 async function loadSharedContent(){if(!window.aioSupabase)return;try{var r=await window.aioSupabase.rpc("aio_get_app_state");if(r.error)throw r.error;var remote=r.data||{},isManager=cloudCanWrite(),migrated=false;try{migrated=localStorage.getItem(CLOUD_MIGRATION_KEY)==="1"}catch(x){}
@@ -1088,10 +1092,10 @@ function adminPage(){var u=cu(),adm=isAdm(u),emp=!adm&&!!fcu(),fe=fcu();
   if(!FLOAD)loadEmployees();
   var vis2=FUNC.filter(function(x){return gf(x.n+x.c+x.e)}),tot=vis2.reduce(function(a,x){return a+(Number(x.s)||0)},0),nsb=vis2.filter(function(x){return x.sid}).length;
   var cf=vis2.map(function(x){var i=FUNC.indexOf(x);return acard({c:hue(x.e||x.n),s:[x.n,x.c,x.e,x.t].join(" "),av:'<span class="fc-av" aria-hidden="true">'+S(ini(x.n))+'</span>',title:S(x.n),
-   tags:['<span class="fc-role">'+S(x.c||"Sem cargo")+'</span>',x.sid?chip("ok","Supabase","Conta criada na Supabase"):chip("loc","Só neste navegador","Registado antes da ligação à Supabase")],
+   tags:['<span class="fc-role">'+S(x.c||"Sem cargo")+'</span>',x.sid?chip("ok","Conta ativa","Conta criada"):chip("loc","Só neste navegador","Registado antes da ligação online")],
    rows:[crow("mail","E-mail",'<a href="mailto:'+S(x.e)+'">'+S(x.e)+'</a>'),crow("tel","Telefone",x.t?'<a href="tel:'+S(String(x.t).replace(/\s/g,""))+'">'+S(x.t)+'</a>':'<span class="no">Sem telefone</span>'),crow("kz","Salário",'<span class="fc-sal">'+kz(x.s)+'</span> <span class="no" style="font-style:normal">/ mês</span>')],
-   warn:x.sid?'':'Este registo não tem conta na Supabase. Elimina-o e regista de novo para o funcionário poder entrar.',foot:ico("cal",14)+'Desde '+S(x.d||"—"),acts:'<button class="sm del" data-adm="delf" data-i="'+i+'" aria-label="Eliminar '+S(x.n)+'">Eliminar</button>'})});
-  body='<h2>Funcionários ('+vis2.length+')</h2><p><button class="newp" data-adm="addf">Registar funcionário</button></p>'+(FUNC.length?fsum([[vis2.length,"Funcionários"],[kz(tot),"Folha salarial por mês"],[nsb+' de '+vis2.length,"Com conta na Supabase"]])+aSearch("fun")+cgrid(cf,""):'<p class="empty">Ainda não há funcionários registados.</p>');
+   warn:x.sid?'':'Este registo não tem conta online. Elimina-o e regista de novo para o funcionário poder entrar.',foot:ico("cal",14)+'Desde '+S(x.d||"—"),acts:'<button class="sm del" data-adm="delf" data-i="'+i+'" aria-label="Eliminar '+S(x.n)+'">Eliminar</button>'})});
+  body='<h2>Funcionários ('+vis2.length+')</h2><p><button class="newp" data-adm="addf">Registar funcionário</button></p>'+(FUNC.length?fsum([[vis2.length,"Funcionários"],[kz(tot),"Folha salarial por mês"],[nsb+' de '+vis2.length,"Com conta online"]])+aSearch("fun")+cgrid(cf,""):'<p class="empty">Ainda não há funcionários registados.</p>');
  }else if(atab==="pub"){
   var vp=EV.filter(function(e){return gf((e.t||"")+(e.k||"")+(e.l||""))});
   var cp=vp.map(function(e){var i=EV.indexOf(e),col=EC[e.k]||"#555";
@@ -1162,7 +1166,7 @@ app.addEventListener("click",function(e){var b=e.target.closest("[data-adm]");if
  else if(k==="role"){setRole(b.getAttribute("data-id"),b.getAttribute("data-r"));return}
  else if(k==="reload"){PROF=null}
  else if(k==="addf"){funcForm();return}
- else if(k==="delf"){var fu=FUNC[i];admAsk('Eliminar o funcionário “'+S(fu.n)+'”?'+(fu.sid?' A conta também é apagada da Supabase.':''),function(){if(fu.sid){window.aioSupabase.rpc("admin_delete_employee",{p_user:fu.sid}).then(function(r){if(r.error){showToast("Não foi possível eliminar na Supabase: "+sbMsg(r.error));FUNC.unshift(fu);dataSv();render();return}showToast("Funcionário eliminado da Supabase.")})}FUNC.splice(FUNC.indexOf(fu),1);dataSv()});return}
+ else if(k==="delf"){var fu=FUNC[i];admAsk('Eliminar o funcionário “'+S(fu.n)+'”?'+(fu.sid?' A conta também é apagada.':''),function(){if(fu.sid){window.aioSupabase.rpc("admin_delete_employee",{p_user:fu.sid}).then(function(r){if(r.error){showToast(netErr(r.error)?OFFMSG:"Não foi possível eliminar: "+sbMsg(r.error));FUNC.unshift(fu);dataSv();render();return}showToast("Funcionário eliminado.")})}FUNC.splice(FUNC.indexOf(fu),1);dataSv()});return}
  else if(k==="edv"){videoForm(i);return}
  else if(k==="addv"){videoForm(-1);return}
  else if(k==="delt"){var t=T[i];admAsk('Eliminar “'+S(t.t)+'”?',function(){T.splice(T.indexOf(t),1);dataSv()});return}
@@ -1197,18 +1201,18 @@ document.addEventListener("submit",async function(e){var f=e.target,id=f.id;
   if(p5!==String(d5.get("p2")||"")){er5.textContent="A confirmação da senha não coincide.";return}
   var sal=Number(d5.get("s"));if(!isFinite(sal)||sal<0||sal%5000!==0){er5.textContent="O salário conta de 5 em 5 mil (ex.: 150000, 155000).";return}
   var sb5=f.querySelector("button[type=submit]"),n5=String(d5.get("n")).trim(),c5=String(d5.get("c")).trim(),t5=String(d5.get("t")||"").trim(),r5;
-  if(!window.aioSupabase){er5.textContent="Sem ligação à Supabase. Verifica a internet e tenta de novo.";return}
-  er5.textContent="";if(sb5){sb5.disabled=true;sb5.textContent="A registar na Supabase…"}
+  if(!window.aioSupabase){er5.textContent=OFFMSG;return}
+  er5.textContent="";if(sb5){sb5.disabled=true;sb5.textContent="A registar…"}
   try{r5=await window.aioSupabase.rpc("admin_create_employee",{p_email:em5,p_password:p5,p_name:n5,p_job:c5,p_phone:t5,p_salary:sal})}catch(x){r5={error:x}}
   if(sb5){sb5.disabled=false;sb5.textContent="Registar"}
-  if(r5.error){er5.textContent="Não foi registado na Supabase: "+sbMsg(r5.error);return}
-  FUNC=FUNC.filter(function(z){return z.e!==em5});FUNC.unshift({n:n5,c:c5,e:em5,t:t5,s:sal,sid:r5.data,d:new Date().toLocaleDateString("pt-PT")});atab="fun";admDone("Funcionário registado na Supabase. Já pode entrar com o e-mail e a senha.");return}
+  if(r5.error){er5.textContent=netErr(r5.error)?OFFMSG:"Não foi possível registar: "+sbMsg(r5.error);return}
+  FUNC=FUNC.filter(function(z){return z.e!==em5});FUNC.unshift({n:n5,c:c5,e:em5,t:t5,s:sal,sid:r5.data,d:new Date().toLocaleDateString("pt-PT")});atab="fun";admDone("Funcionário registado. Já pode entrar com o e-mail e a senha.");return}
  if(id==="faef"){e.preventDefault();var d6=new FormData(f),u6=fcu(),er6=document.getElementById("aerr");if(!u6){vmClose();return}
   var np=String(d6.get("p")||""),nm=String(d6.get("n")).trim();if(!nm){er6.textContent="Indica o teu nome.";return}
   if(np){var po=String(d6.get("po")||"");if(!po){er6.textContent="Indica a senha atual para mudar a senha.";return}
    if(np.length<6){er6.textContent="A nova senha deve ter pelo menos 6 caracteres.";return}
    if(np!==String(d6.get("p2")||"")){er6.textContent="A confirmação da nova senha não coincide.";return}
-   if(u6.sid){try{var c6=await window.aioSupabase.auth.signInWithPassword({email:u6.e,password:po});if(c6.error){er6.textContent="A senha atual está incorreta.";return}var up6=await window.aioSupabase.auth.updateUser({password:np});if(up6.error){er6.textContent=up6.error.message||"Não foi possível alterar a senha.";return}}catch(x){er6.textContent="Não foi possível contactar a Supabase.";return}}
+   if(u6.sid){try{var c6=await window.aioSupabase.auth.signInWithPassword({email:u6.e,password:po});if(c6.error){er6.textContent="A senha atual está incorreta.";return}var up6=await window.aioSupabase.auth.updateUser({password:np});if(up6.error){er6.textContent=up6.error.message||"Não foi possível alterar a senha.";return}}catch(x){er6.textContent=OFFMSG;return}}
    else{var h6;try{h6=await hp(po)}catch(x){er6.textContent="Este navegador não permite alterar a senha.";return}
    if(h6!==u6.ph){er6.textContent="A senha atual está incorreta.";return}
    try{u6.ph=await hp(np)}catch(x){er6.textContent="Este navegador não permite alterar a senha.";return}}}
@@ -1218,7 +1222,7 @@ document.addEventListener("submit",async function(e){var f=e.target,id=f.id;
   if(np7.length<6){er7.textContent="A nova senha deve ter pelo menos 6 caracteres.";return}
   if(np7!==String(dp.get("p2")||"")){er7.textContent="A confirmação da nova senha não coincide.";return}
   if(np7===cur){er7.textContent="A nova senha deve ser diferente da atual.";return}
-  try{var chk=await window.aioSupabase.auth.signInWithPassword({email:up.e,password:cur});if(chk.error){er7.textContent="A senha atual está incorreta.";return}var upd=await window.aioSupabase.auth.updateUser({password:np7});if(upd.error){er7.textContent=upd.error.message||"Não foi possível alterar a senha.";return}}catch(x){er7.textContent="Não foi possível contactar a Supabase.";return}
+  try{var chk=await window.aioSupabase.auth.signInWithPassword({email:up.e,password:cur});if(chk.error){er7.textContent="A senha atual está incorreta.";return}var upd=await window.aioSupabase.auth.updateUser({password:np7});if(upd.error){er7.textContent=upd.error.message||"Não foi possível alterar a senha.";return}}catch(x){er7.textContent=OFFMSG;return}
   vmClose();showToast("Senha alterada com sucesso.");return}
  if(id==="fas"){e.preventDefault();if(!isAdm(cu()))return;var a7=ACC[+f.getAttribute("data-i")];if(a7){var n7=Math.floor(Number(new FormData(f).get("s")));a7.fol=isFinite(n7)&&n7>=0?n7:0;sv()}admDone("Seguidores atualizados.");return}
  if(id==="fan"){e.preventDefault();if(!isAdm(cu())&&!fcu())return;var d4=new FormData(f);N.unshift({t:String(d4.get("t")).trim(),w:"agora",ts:Date.now(),h:String(d4.get("h")||"").trim()||"#",kind:isAdm(cu())?"Admin":((fcu()&&fcu().c)||"Equipa")});renderNt();f.reset();render();showToast("Notificação enviada.")}});
