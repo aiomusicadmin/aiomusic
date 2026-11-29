@@ -797,8 +797,8 @@ function ensureGate(){var el=document.getElementById("vm");if(el&&el.classList.c
 function openVideo(i){vcur=i;var cur=VIDS[i],same=VIDS.filter(function(v){return v.a===cur.a});
  if(same.length>1){vrand=false;vlist=same}else{vrand=true;vlist=[cur].concat(VIDS.filter(function(v){return v.i!==i}).sort(function(){return Math.random()-.5}).slice(0,5))}
  vmRender()}
-document.addEventListener("click",function(e){var el=document.getElementById("vm");if(!el)return;var it=e.target.closest(".vm-item");if(it){vcur=+it.getAttribute("data-v");vmRender();return}if(e.target.closest(".vm-x")||e.target===el)vmClose()});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")vmClose()});
+document.addEventListener("click",function(e){var el=document.getElementById("vm");if(!el)return;var it=e.target.closest(".vm-item");if(it){vcur=+it.getAttribute("data-v");vmRender();return}if(e.target.closest(".vm-x")||(e.target===el&&!el.querySelector("form")))vmClose()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!(document.getElementById("vm")&&document.getElementById("vm").querySelector("form")))vmClose()});
 var ART_ORD=null,ARTISTS=[];
 function artistCards(){if(!ART_ORD)ART_ORD=ARTISTS.slice().sort(function(){return Math.random()-.5});var f=q.value.trim().toLowerCase(),L=ART_ORD.filter(function(a){return !f||(a.n+a.g).toLowerCase().indexOf(f)>-1});
  if(!L.length)return '<p class="empty">Nenhum artista encontrado para “'+esc(q.value)+'”.</p>';
