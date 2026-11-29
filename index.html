@@ -933,7 +933,7 @@ function openAuth(m,note){var up=m==="up";modal('<div class="ptabs" style="margi
 function openEdit(){var u=cu();if(!u)return openAuth("in");modal('<form id="fp"><h3>Editar perfil</h3><div class="fgrid">'+fld('Nome','<input name="n" required value="'+esc(u.n)+'">',1)+fld('Nome de utilizador','<input name="u" required value="'+esc(u.u)+'">',1)+fld('Descrição','<textarea name="b" rows="3">'+esc(u.b||"")+'</textarea>',1)+(canPhoto(u)?fld('Foto real (ficheiro, máx. 3 MB)','<input name="img" type="file" accept="image/*">',1)+fld('Ou link da foto','<input name="imgUrl" type="url" placeholder="https://...">',1):'')+'<div class="full"><span>'+(canPhoto(u)?'Ou escolhe um avatar':'Escolhe o teu avatar')+'</span><div class="avpick">'+AVS.map(function(a,i){var cur=!(u.img&&canPhoto(u))&&((typeof u.av==="number"?u.av:avIdx(u))===i);return'<button type="button" class="avp'+(cur?' on':'')+'" data-av="'+i+'" style="background-image:url('+a+')" aria-label="'+AVN[i]+'" title="'+AVN[i]+'"></button>'}).join('')+'<input type="hidden" name="av" value=""><input type="hidden" name="avc" value=""><p class="avnm" aria-live="polite">Avatar: <b>'+((u.img&&canPhoto(u))?"Foto própria":AVN[(typeof u.av==="number"?u.av:avIdx(u))])+'</b></p></div></div></div><p class="ferr" id="aerr" role="alert"></p><button class="newp" type="submit" style="width:100%">Guardar</button></form>')}
 function shrink(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=256,c=document.createElement("canvas");c.width=c.height=s;var m=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,s,s);cb(c.toDataURL("image/jpeg",.85))};im.onerror=function(){cb("")};im.src=r.result};r.readAsDataURL(file)}
 async function compactImage(file,url,square){var blob=file||null;if(!blob&&url){var address=String(url).trim();if(!/^https?:\/\//i.test(address))throw new Error("Usa uma ligação de imagem iniciada por https:// ou http://.");var response;try{response=await fetch(address,{mode:"cors",credentials:"omit"})}catch(x){var ce=new Error("Este servidor não permite incorporar a imagem automaticamente (CORS). A imagem será usada pelo link original.");ce.cors=true;throw ce}if(!response.ok)throw new Error("Não foi possível obter a imagem desse link (HTTP "+response.status+").");blob=await response.blob()}if(!blob)return "";if(!/^image\//i.test(blob.type||""))throw new Error("O ficheiro ou link não parece ser uma imagem válida.");if(blob.size>15*1024*1024)throw new Error("A imagem original excede 15 MB.");var src=URL.createObjectURL(blob);try{return await new Promise(function(resolve,reject){var im=new Image();im.onload=function(){try{var c=document.createElement("canvas"),w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;if(!w||!h)throw new Error("A imagem não tem dimensões válidas.");if(square){var side=Math.min(w,h);c.width=c.height=Math.min(side,640);c.getContext("2d").drawImage(im,(w-side)/2,(h-side)/2,side,side,0,0,c.width,c.height)}else{var scale=Math.min(1,1800/Math.max(w,h));c.width=Math.round(w*scale);c.height=Math.round(h*scale);c.getContext("2d").drawImage(im,0,0,c.width,c.height)}resolve(c.toDataURL("image/webp",.82))}catch(x){reject(new Error("Não foi possível compactar a imagem: "+(x.message||x)))}};im.onerror=function(){reject(new Error("Não foi possível abrir a imagem. Confirma que o link aponta directamente para um ficheiro de imagem."))};im.src=src})}finally{URL.revokeObjectURL(src)}}
-av.addEventListener("click",function(){var fe=fcu();if(fe){um.innerHTML='<div class="nth"'+avSt(cu()||fe)+'><span>'+esc(fe.n)+'</span></div><button data-u="perfil">Ver perfil</button><button data-u="admin">'+esc(empArea())+'</button><button data-u="prog">Progresso</button><button data-u="func">O meu cartão</button>'+(window.trbHas&&window.trbHas()?'<button data-u="trib">Tribunal</button>':'')+'<button data-u="fedit">Alterar senha</button><button data-u="out">Terminar sessão</button>';var of=um.classList.toggle("on");av.setAttribute("aria-expanded",of);return}var u=cu();if(!u){um.innerHTML='<div class="nth"><span>Conta</span></div><div class="ac"><p>Entra ou inscreve-te para adicionar músicas, álbuns e publicar eventos.</p><button class="newp" data-auth="in">Entrar</button><button data-auth="up">Inscrever-se</button></div>';var o0=um.classList.toggle("on");av.setAttribute("aria-expanded",o0);return}um.innerHTML='<div class="nth"'+avSt(u)+'><span>'+esc(u.n)+'</span></div><button data-u="perfil">Ver perfil</button>'+(roleOf(u)!=="user"?'<button data-u="prog">Progresso</button>':'')+(isAdm(u)?'<button data-u="admin">Área administrativa</button>':'')+(window.trbHas&&window.trbHas()?'<button data-u="trib">Tribunal</button>':'')+'<button data-u="pw">Alterar senha</button><button data-u="out">Terminar sessão</button>';var o=um.classList.toggle("on");av.setAttribute("aria-expanded",o)});
+av.addEventListener("click",function(){var fe=fcu();if(fe){um.innerHTML='<div class="nth"'+avSt(cu()||fe)+'><span>'+esc(fe.n)+'</span></div><button data-u="perfil">Ver perfil</button><button data-u="admin">'+esc(empArea())+'</button><button data-u="prog">Progresso</button><button data-u="func">O meu cartão</button>'+(window.trbHas&&window.trbHas()?'<button data-u="trib">'+(window.trbIcon||'')+'Tribunal</button>':'')+'<button data-u="fedit">Alterar senha</button><button data-u="out">Terminar sessão</button>';var of=um.classList.toggle("on");av.setAttribute("aria-expanded",of);return}var u=cu();if(!u){um.innerHTML='<div class="nth"><span>Conta</span></div><div class="ac"><p>Entra ou inscreve-te para adicionar músicas, álbuns e publicar eventos.</p><button class="newp" data-auth="in">Entrar</button><button data-auth="up">Inscrever-se</button></div>';var o0=um.classList.toggle("on");av.setAttribute("aria-expanded",o0);return}um.innerHTML='<div class="nth"'+avSt(u)+'><span>'+esc(u.n)+'</span></div><button data-u="perfil">Ver perfil</button>'+(roleOf(u)!=="user"?'<button data-u="prog">Progresso</button>':'')+(isAdm(u)?'<button data-u="admin">Área administrativa</button>':'')+(window.trbHas&&window.trbHas()?'<button data-u="trib">'+(window.trbIcon||'')+'Tribunal</button>':'')+'<button data-u="pw">Alterar senha</button><button data-u="out">Terminar sessão</button>';var o=um.classList.toggle("on");av.setAttribute("aria-expanded",o)});
 document.addEventListener("click",function(e){var am=e.target.closest("[data-am]");if(am){openAuth(am.getAttribute("data-am"));return}var ao=e.target.closest("[data-auth]");if(ao){umClose();openAuth(ao.getAttribute("data-auth"));return}if(e.target.closest("[data-ed]")){openEdit();return}if(e.target.closest("[data-pw]")){openPw();return}
  var ub=e.target.closest(".um button");if(ub){var w=ub.getAttribute("data-u");umClose();if(w==="perfil")location.hash=perfilHash();else if(w==="admin")location.hash="#admin";else if(w==="prog")location.hash="#progresso";else if(w==="func")location.hash="#funcionario";else if(w==="trib"){if(isAdm(cu())&&window.trbAdmin)window.trbAdmin();else location.hash="#tribunal"}else if(w==="fedit")funcEdit();else if(w==="pw")openPw();else if(w==="edit")openEdit();else if(w==="out"){var finishOut=function(){ME="";FME="";sv();paintAv();render();showToast("Sessão terminada.")};if(window.aioSupabase)window.aioSupabase.auth.signOut().then(finishOut).catch(finishOut);else finishOut()}return}
  if(!e.target.closest(".avwrap"))umClose()});
@@ -1909,11 +1909,13 @@ st.textContent+='.trb-sts{display:grid;grid-template-columns:repeat(3,1fr);gap:1
 st.textContent+='.trb-a.gone{opacity:.65;text-decoration:line-through;cursor:default}.trb-note{background:var(--bg);border-left:3px solid var(--red);border-radius:6px;padding:8px 12px;color:var(--muted);font-size:.88rem;margin:0 0 12px}.trb-del{background:#b00500}';
 st.textContent+='.trb-f input,.trb-f select,.trb-f textarea{box-sizing:border-box;max-width:100%}.trb-p .trb-s{background:var(--bg)}';
 st.textContent+='@media(max-width:700px){.trb-p2{grid-template-columns:1fr!important}}';
+st.textContent+='.trb-ic{vertical-align:-4px;margin-right:8px;flex:none}';
 st.textContent+='.trb-sc{display:grid;gap:8px;align-content:start;height:320px;overflow:auto;margin:0 0 12px;padding:2px 4px 2px 0}.trb-sc .trb-m{margin:0}.trb-p form.trb-s{margin:0}';
 st.textContent+='.trb-court{display:grid;gap:14px}.trb-p{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}.trb-p2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.trb-ph{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);margin:0 0 12px;padding:0 0 8px}.trb-ph h2{margin:0;font-size:1.2rem}.trb-ph span{color:var(--muted);font-size:.85rem}.trb-p h2{margin-top:14px}.trb-ph+h2{margin-top:0}.trb-lst{display:grid;gap:8px;max-height:260px;overflow:auto}.trb-lst .trb-c{margin:0}.trb-c.on{border-color:var(--red)}@media(max-width:700px){.trb-p2{grid-template-columns:1fr}}';
 st.textContent+='.trb-host .trb-w{max-width:none;margin:0}.trb-host .trb-w h1{margin-top:4px}.trb-warn{display:inline-block;margin-left:6px;color:#ffb300;font-size:1.05em;line-height:1;animation:trbp 1.4s ease-in-out infinite}.trb-c .trb-warn{margin:0 0 0 8px}@keyframes trbp{50%{transform:scale(1.25);opacity:.6}}@media(prefers-reduced-motion:reduce){.trb-warn{animation:none}}';
 document.head.appendChild(st);
 var host=null,last={},lastRef=0,warnOn=false;
+window.trbIcon='<svg class="trb-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M8 21h8M4 6.5h16"/><path d="M4 6.5 1.5 13M4 6.5 6.5 13M20 6.5 17.5 13M20 6.5 22.5 13"/><path d="M1.5 13a2.5 2.5 0 0 0 5 0zM17.5 13a2.5 2.5 0 0 0 5 0z"/></svg>';
 var uid=null,adm=false,cases=[],has=false,loadErr='',cur=null;
 var lastHost='',lastBox='',prevUid=undefined,RT=0,DR={},SC={},FOC=null;
 function fkey(el){var f=el.closest&&el.closest('form[data-form]');return f?(cur+'|'+f.getAttribute('data-form')+'|'+(f.getAttribute('data-k')||'')+'|'+el.name):null}
@@ -1935,18 +1937,19 @@ function err(x){var m=String((x&&x.message)||x||'');return /aio_trib_encerrar|hi
 var EST={aberto:'Aberto',convocado:'Requerido convocado',decidido:'Encerrado'},PAP={requerente:'Requerente',requerido:'Requerido',juiz:'Juiz'},TIP={peticao:'Petição',convocacao:'Convocação',pergunta:'Pergunta do juiz',resposta:'Resposta',decisao:'Decisão'};
 function myRole(c){return c.requerente_id===uid?'Requerente':c.requerido_id===uid?'Requerido':'Juiz'}
 function dt(s){return new Date(s).toLocaleString('pt-AO',{dateStyle:'short',timeStyle:'short'})}
+function rf(){return Promise.race([refresh().catch(function(){}),new Promise(function(r){setTimeout(r,6000)})])}
 async function refresh(){
- try{var s=await sb.auth.getSession();uid=s.data&&s.data.session?s.data.session.user.id:null}catch(e){uid=null}
- if(uid!==prevUid){prevUid=uid;lastHost='';lastBox='';DR={};SC={}}
+ try{var s=await sb.auth.getSession();uid=s.data&&s.data.session?s.data.session.user.id:null}catch(e){return}
+ if(uid!==prevUid){prevUid=uid;lastHost='';lastBox='';DR={};SC={};MS={};if(!uid){try{localStorage.removeItem('aio_trib_cache')}catch(e){}}}
  if(!uid){adm=false;cases=[];has=false;return}
- try{var a=await sb.rpc('aio_is_admin');adm=a.data===true}catch(e){adm=false}
+ try{var a=await sb.rpc('aio_is_admin');if(!a.error)adm=a.data===true}catch(e){}
  var r=await sb.from('tribunal_casos').select('*').order('criado_em',{ascending:false});
- loadErr=r.error?err(r.error):'';cases=r.error?[]:r.data;
+ loadErr=r.error?err(r.error):'';if(!r.error)cases=r.data;
  has=cases.some(function(c){return c.requerente_id===uid||c.requerido_id===uid});
  last={};
  try{var mm=await sb.from('tribunal_msgs').select('caso_id,autor_id,criado_em').order('criado_em',{ascending:false}).limit(1000);
   if(!mm.error)(mm.data||[]).forEach(function(x){if(x.autor_id!==uid&&!last[x.caso_id])last[x.caso_id]=x.criado_em})}catch(e){}
- lastRef=Date.now();paintWarn();
+ lastRef=Date.now();if(!r.error)saveCache();paintWarn();
 }
 function seenMap(){try{return JSON.parse(localStorage.getItem('aio_trib_seen_'+uid)||'{}')||{}}catch(e){return{}}}
 function markSeen(id){if(!last[id])return;try{var m=seenMap();m[id]=last[id];localStorage.setItem('aio_trib_seen_'+uid,JSON.stringify(m))}catch(e){}paintWarn()}
@@ -1962,8 +1965,8 @@ function paintWarn(){
 }
 window.trbHas=function(){return has};
 function box(){var b=$('#trb');if(!b){b=document.createElement('div');b.id='trb';document.body.appendChild(b)}return b}
-function wrap(h){
- var cache=!/^<p>A carregar/.test(h);
+function wrap(h,nc){
+ var cache=!nc;
  if(host&&document.body.contains(host)){
   if(cache&&h===lastHost&&host.querySelector('.trb-w'))return;
   snapFocus(host);host.innerHTML='<div class="trb-w">'+h+'</div>';if(cache)lastHost=h;restore(host);return}
@@ -1989,38 +1992,43 @@ function histFiles(a){return (a||[]).map(function(n){return '<span class="trb-a 
 function histMsgs(c){return (c.historico||[]).map(function(h){return {papel:h.papel,para:h.para,tipo:h.tipo,texto:h.texto,criado_em:h.em,anexos:h.anexos,hist:1}})}
 function endBox(c){return '<p class="trb-note">Processo encerrado em '+dt(c.encerrado_em||c.decidido_em)+'. As mensagens e os ficheiros foram apagados; este histórico é só de informação.</p><h2>Resultado</h2><p><b>'+RES[c.resultado]+'</b> (para o requerente) — '+RESD[c.resultado]+'.</p>'}
 function files(a){return (a||[]).map(function(p){return '<button class="trb-a" data-f="'+esc(p)+'">'+esc(p.split('/').pop().replace(/^\d+-\d+-/,''))+'</button>'}).join('')}
-async function detail(id){
+function detail(id){
  if(adm){courtView(id);return}
+ var c=cases.filter(function(x){return x.id===id})[0];if(!c){list();return}cur=id;markSeen(id);
+ var live=c.estado!=='decidido';
+ paintDetail(c,live?(MS[id]||[]):histMsgs(c));
  var tok=++RT;
- var c=cases.filter(function(x){return x.id===id})[0];if(!c)return list();cur=id;markSeen(id);
- var ms=[];if(c.estado==='decidido')ms=histMsgs(c);else{var m=await sb.from('tribunal_msgs').select('*').eq('caso_id',id).order('criado_em');ms=m.error?[]:m.data}
- if(tok!==RT)return;
+ if(live)(async function(){try{var m=await sb.from('tribunal_msgs').select('*').eq('caso_id',id).order('criado_em');if(m.error||tok!==RT)return;MS[id]=m.data;saveCache();paintDetail(c,m.data)}catch(e){}})();
+}
+function paintDetail(c,ms){
  var g=[['Tipo',c.tipo],['Título',c.titulo],['Artista',c.artista],['Secção',c.seccao],['Página',c.pagina],['Titular',c.titular],['Obra original',c.obra],['Telefone',c.telefone]];
  var h='<h1>Processo n.º '+c.numero+'<span class="trb-b '+c.estado+'">'+EST[c.estado]+'</span></h1><p><button class="trb-x" data-act="lista">← Processos</button></p><div class="trb-g">'+g.map(function(r){return '<b>'+r[0]+'</b><span>'+esc(r[1])+'</span>'}).join('')+'</div><h2>Andamento</h2><div class="trb-p2">'+[['requerente','Requerente'],['requerido','Réu']].map(function(r){var eu=(r[0]==='requerente')===(c.requerente_id===uid),l=colMsgs(ms,r[0]);return '<section class="trb-p"><div class="trb-ph"><h2>'+r[1]+'</h2><span>'+(eu?'A tua conversa':'Conversa da outra parte')+'</span></div>'+'<div class="trb-sc" data-sk="'+r[0]+'">'+(l.length?l.map(msgH).join(''):'<p class="trb-en">Sem mensagens.</p>')+'</div>'+(eu&&c.estado!=='decidido'?msgForm(r[0],'Responder ao Tribunal',false):'')+'</section>'}).join('')+'</div>';
  if(c.estado==='decidido')h+=endBox(c);
- else{
-  if(adm){
-   if(!c.requerido_id){
-    var pr=await sb.rpc('admin_list_profiles'),ps=(pr.data||[]).filter(function(p){return p.id!==c.requerente_id}),k=c.artista.toLowerCase();
-    ps.sort(function(a,b){var x=String(a.display_name||a.username||'').toLowerCase().indexOf(k)>-1?0:1,y=String(b.display_name||b.username||'').toLowerCase().indexOf(k)>-1?0:1;return x-y});
-    h+='<form class="trb-f trb-s" data-form="conv"><h2>Convocar o requerido</h2><label><span>Utilizador</span><select name="u" required><option value="">Escolher…</option>'+ps.map(function(p){return '<option value="'+p.id+'">'+esc((p.display_name||p.username||p.email||p.id)+' ('+p.role+')')+'</option>'}).join('')+'</select></label><label><span>Convocatória</span><textarea name="texto" required maxlength="4000">Foi apresentada uma petição contra a publicação “'+esc(c.titulo)+'”. Deve responder no Tribunal, com a sua versão e os documentos que a sustentem.</textarea></label><button class="newp" type="submit">Convocar</button></form>';
-   }
-   h+='<form class="trb-f trb-s" data-form="dec"><h2>Decidir</h2><label><span>Resultado</span><select name="r" required><option value="procedente">Procedente (o conteúdo deve ser removido)</option><option value="improcedente">Improcedente (o conteúdo mantém-se)</option></select></label><label><span>Fundamentação</span><textarea name="texto" required maxlength="4000"></textarea></label><button class="newp" type="submit">Publicar decisão</button></form>';
-  }
- }
  wrap(h);
 }
-var profs=null,profRows=[];
-async function loadProfs(){if(profs)return;try{var r=await sb.rpc('admin_list_profiles');profRows=r.data||[];profs={};profRows.forEach(function(p){profs[p.id]=p.display_name||p.username||p.email||''})}catch(e){profs={}}}
+var profs=null,profRows=[],profsFresh=false,MS={};
+function setProfs(rows){profRows=rows||[];profs={};profRows.forEach(function(p){profs[p.id]=p.display_name||p.username||p.email||''})}
+async function loadProfs(){if(profsFresh)return;try{var r=await sb.rpc('admin_list_profiles');if(!r.error&&r.data){setProfs(r.data);profsFresh=true;saveCache()}}catch(e){}}
+function saveCache(){try{if(!uid)return;var o={uid:uid,adm:adm,cases:cases,MS:MS,profRows:profRows},j=JSON.stringify(o);if(j.length>1500000){o.MS={};j=JSON.stringify(o)}localStorage.setItem('aio_trib_cache',j)}catch(e){}}
 function nm(id){return id?((profs&&profs[id])||'Utilizador'):'—'}
 function colMsgs(ms,role){return ms.filter(function(x){if(x.papel!=='juiz')return x.papel===role;if(x.para)return x.para===role;return x.tipo==='convocacao'?role==='requerido':true})}
 function msgH(x){return '<div class="trb-m '+x.papel+'"><small><b>'+PAP[x.papel]+'</b> · '+TIP[x.tipo]+' · '+dt(x.criado_em)+'</small><p>'+esc(x.texto)+'</p>'+(x.hist?histFiles(x.anexos):files(x.anexos))+'</div>'}
-async function courtView(id){
- var tok=++RT;
+function courtView(id){
  var c=id?cases.filter(function(x){return x.id===id})[0]:null;cur=c?c.id:null;
- await loadProfs();if(tok!==RT)return;
- var ms=[];if(c){markSeen(c.id);if(c.estado==='decidido')ms=histMsgs(c);else{var m=await sb.from('tribunal_msgs').select('*').eq('caso_id',c.id).order('criado_em');ms=m.error?[]:m.data}}
- if(tok!==RT)return;
+ var live=!!c&&c.estado!=='decidido';
+ paintCourt(c,c?(live?(MS[c.id]||[]):histMsgs(c)):[]);
+ var tok=++RT;
+ (async function(){
+  try{
+   var had=profsFresh;await loadProfs();
+   var ms=null;
+   if(c){markSeen(c.id);if(live){var m=await sb.from('tribunal_msgs').select('*').eq('caso_id',c.id).order('criado_em');if(!m.error){ms=m.data;MS[c.id]=ms;saveCache()}}}
+   if(tok!==RT)return;
+   if(ms||!had)paintCourt(c,c?(live?(ms||MS[c.id]||[]):histMsgs(c)):[]);
+  }catch(e){}
+ })();
+}
+function paintCourt(c,ms){
  var n={aberto:0,convocado:0,decidido:0};cases.forEach(function(x){if(n[x.estado]!=null)n[x.estado]++});
  var stat=function(v,l,k){return '<div class="trb-st '+k+'"><b>'+v+'</b><span>'+l+'</span></div>'};
  var lst=cases.length?cases.map(function(x){return '<button class="trb-c'+(c&&c.id===x.id?' on':'')+'" data-case="'+x.id+'"><b>Processo n.º '+x.numero+'</b><span class="trb-b '+x.estado+'">'+EST[x.estado]+'</span>'+(isNew(x.id)?'<span class="trb-warn" title="Mensagem nova">\u26A0</span>':'')+'<br>'+esc(x.titulo)+' — '+esc(x.artista)+'<br><small>'+dt(x.criado_em)+'</small></button>'}).join(''):'<div class="trb-e"><span>—</span><span>—</span><span>—</span><span>—</span><span>—</span></div><p class="trb-en">'+(loadErr?esc(loadErr):'Ainda não há pedidos. Quando houver uma petição, aparece aqui.')+'</p>';
@@ -2065,11 +2073,11 @@ async function route(){
  if(h==='#peticao'){location.replace('remocao-de-conteudo.html#peticao');return}
  if(h!=='#tribunal'){close();return}
  if(adm&&window.trbAdmin){close();location.replace('#admin');window.trbAdmin();return}
- host=null;box().classList.add('on');document.documentElement.style.overflow='hidden';wrap('<p>A carregar…</p>');
- await refresh();
+ host=null;box().classList.add('on');document.documentElement.style.overflow='hidden';if(uid){if(cur&&cases.some(function(c){return c.id===cur}))detail(cur);else list()}else wrap('<h1>Tribunal</h1>',true);
+ await rf();
  if(adm&&window.trbAdmin){close();window.trbAdmin();return}
  if(!uid){wrap('<h1>Tribunal</h1><p>Entra na tua conta para continuar. As respostas do Tribunal chegam-te pelo sininho.</p><button class="newp" data-auth="in">Entrar</button> <button class="trb-x" data-auth="up">Inscrever-se</button>');return}
- list();
+ if(cur&&cases.some(function(c){return c.id===cur}))detail(cur);else list();
 }
 document.addEventListener('click',async function(e){
  var t=e.target,b;if(!t.closest('#trb,.trb-host'))return;
@@ -2083,7 +2091,7 @@ document.addEventListener('submit',async function(e){
  try{
   if(k==='msg'){var an2=await up(f.f.files),r2=await sb.rpc('aio_trib_msg',{p_caso:cur,p_texto:d.get('texto'),p_anexos:an2,p_para:d.get('para')||null});if(r2.error)throw r2.error;toast('Mensagem enviada.')}
   if(k==='conv'){var r3=await sb.rpc('aio_trib_convocar',{p_caso:cur,p_requerido:d.get('u'),p_texto:d.get('texto')});if(r3.error)throw r3.error;toast('Requerido convocado. Recebeu a mensagem no sininho.')}
-  if(k==='end'){if(!confirm('Encerrar o caso? Todas as mensagens e todos os ficheiros serão apagados. Só fica o histórico. Não é possível voltar atrás.')){btn.disabled=false;return}
+  if(k==='end'){if(!btn.dataset.ok){btn.dataset.ok='1';btn.textContent='Clique outra vez para confirmar';btn.disabled=false;setTimeout(function(){if(btn.isConnected){delete btn.dataset.ok;btn.textContent='Encerrar o caso'}},5000);return}
    var r4=await sb.rpc('aio_trib_encerrar',{p_caso:cur,p_resultado:d.get('r'),p_texto:d.get('texto')});if(r4.error)throw r4.error;
    var ps=r4.data||[],bad=false;if(ps.length){try{var rm=await sb.storage.from('tribunal').remove(ps);bad=!!rm.error}catch(e){bad=true}}
    toast(bad?'Caso encerrado, mas alguns ficheiros não foram apagados do armazenamento.':'Caso encerrado. Ficheiros e mensagens apagados; ficou o histórico.')}
@@ -2094,12 +2102,13 @@ document.addEventListener('change',function(e){var i=e.target;if(i.type==='file'
 window.addEventListener('hashchange',route);
 sb.auth.onAuthStateChange(function(){setTimeout(function(){if(location.hash==='#tribunal'||location.hash==='#peticao')route();else refresh()},0)});
 function mountHost(h){
- host=h;if(lastHost&&uid){h.innerHTML='<div class="trb-w">'+lastHost+'</div>';restore(h)}else h.innerHTML='<p>A carregar…</p>';
+ host=h;if(uid){if(cur&&cases.some(function(c){return c.id===cur}))detail(cur);else list()}else h.innerHTML='<div class="trb-w"><h1>Tribunal</h1></div>';
  var go=function(){if(!document.body.contains(h))return;if(!uid){wrap('<h1>Tribunal</h1><p>Entra na tua conta para continuar.</p>');return}if(cur&&cases.some(function(c){return c.id===cur}))detail(cur);else list()};
- if(uid&&Date.now()-lastRef<20000)go();else refresh().then(go)
+ if(uid&&Date.now()-lastRef<20000)go();else rf().then(go)
 }
+try{var CA=JSON.parse(localStorage.getItem('aio_trib_cache')||'null');if(CA&&CA.uid){uid=CA.uid;prevUid=CA.uid;adm=!!CA.adm;cases=CA.cases||[];MS=CA.MS||{};has=cases.some(function(c){return c.requerente_id===uid||c.requerido_id===uid});if(CA.profRows&&CA.profRows.length)setProfs(CA.profRows)}}catch(e){}
 new MutationObserver(function(){var h=document.querySelector('.trb-host');if(h&&h.childElementCount===0&&h!==host)mountHost(h);else if(h&&h.childElementCount===0)mountHost(h);paintWarn()}).observe(document.body,{childList:true,subtree:true});
-setInterval(function(){if(document.hidden)return;refresh().then(function(){var ov=$('#trb'),on=(host&&document.body.contains(host))||(ov&&ov.classList.contains('on')&&uid);if(on)cur?detail(cur):list()}).catch(function(){})},15000);
+setInterval(function(){if(document.hidden)return;rf().then(function(){var ov=$('#trb'),on=(host&&document.body.contains(host))||(ov&&ov.classList.contains('on')&&uid);if(on)cur?detail(cur):list()}).catch(function(){})},15000);
 refresh().then(route);
 })();
 </script>
