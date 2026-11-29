@@ -22,6 +22,24 @@
     .btn { display: inline-block; background: var(--red); color: #fff; font-weight: 700; padding: 11px 20px; border-radius: 10px; text-decoration: none; }
     .note { background: #fafafa; border-left: 4px solid var(--red); border-radius: 6px; padding: 10px 14px; font-size: 14px; color: #444; margin: 0 0 14px; }
     footer { margin-top: 28px; border-top: 1px solid #e5e5ea; padding-top: 14px; color: #666; font-size: 13px; text-align: center; }
+
+    #peticao { scroll-margin-top: 16px; }
+    .pet-grid { display: grid; gap: 14px; }
+    .pet-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 560px) { .pet-row { grid-template-columns: 1fr; } }
+    #pet-form label { display: grid; gap: 6px; font-size: 15px; font-weight: 700; color: var(--ink); }
+    #pet-form label small { font-weight: 400; color: #666; }
+    #pet-form input:not([type=checkbox]), #pet-form select, #pet-form textarea { font: inherit; font-weight: 400; padding: 11px 13px; border: 1px solid #e5e5ea; border-radius: 10px; background: #fafafa; color: #1f2937; width: 100%; }
+    #pet-form input:focus, #pet-form select:focus, #pet-form textarea:focus { outline: none; border-color: var(--red); }
+    #pet-form textarea { min-height: 130px; resize: vertical; }
+    #pet-form .ck { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+    #pet-form .ck input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--red); flex: none; }
+    #pet-form button.btn { width: 100%; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+    #pet-form button.btn:disabled { opacity: .6; cursor: default; }
+    .pet-files { margin: 8px 0 0; padding: 0; list-style: none; font-size: 14px; font-weight: 400; }
+    #pet-msg { margin: 12px 0 0; font-size: 14px; font-weight: 700; }
+    #pet-msg.err { color: var(--red); }
+    #pet-msg.ok { color: #0a7a2f; }
     @media (max-width: 600px) { main { margin: 0; border-radius: 0; min-height: 100vh; padding: 22px 18px; } }
   </style>
 <style id="anti-copia-css">body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}</style>
@@ -61,8 +79,48 @@
       <li>a indicação de que o uso não foi autorizado e de que não se enquadra nas utilizações livres do art. 51.º da mesma Lei (por exemplo, citação de curtos fragmentos ou uso privado);</li>
       <li>o seu nome, endereço eletrónico e telefone, para o podermos contactar e para lhe transmitirmos a resposta do fornecedor do conteúdo.</li>
     </ul>
-    <p>Para pedir a remoção, apresente a petição diretamente ao Tribunal do Aio Music. É preciso ter sessão iniciada, para receber as respostas no sininho.</p>
-    <p><a class="btn" href="index.html#peticao">Apresentar petição</a></p>
+    <p>Para pedir a remoção, apresente a petição diretamente ao Tribunal do Aio Music, no formulário abaixo. É preciso ter sessão iniciada, para receber as respostas no sininho.</p>
+
+    <h2 id="peticao">Petição de remoção de conteúdo</h2>
+    <div id="pet-login" hidden>
+      <p>Entre na sua conta para apresentar a petição. As respostas do Tribunal chegam-lhe pelo sininho.</p>
+      <p><a class="btn" href="index.html">Entrar no Aio Music</a></p>
+    </div>
+    <form id="pet-form" hidden>
+      <p class="note">Todos os campos e pelo menos um anexo são obrigatórios. O Tribunal do Aio Music analisa a petição e, se for caso disso, convoca o utilizador responsável.</p>
+      <h2>O conteúdo</h2>
+      <p>Como aparece no Aio Music.</p>
+      <div class="pet-grid">
+        <div class="pet-row">
+          <label><span>Tipo</span><select name="tipo" required><option value="" disabled selected>Escolher…</option><option>Música</option><option>Álbum</option><option>Vídeo</option><option>Publicação ou notícia</option><option>Perfil de artista</option></select></label>
+          <label><span>Secção onde o encontrou</span><select name="seccao" required><option value="" disabled selected>Escolher…</option><option>Músicas</option><option>Álbuns</option><option>Vídeos</option><option>Notícias</option><option>Perfil do artista</option></select></label>
+        </div>
+        <div class="pet-row">
+          <label><span>Título</span><input name="titulo" placeholder="Nome da música, álbum ou vídeo" maxlength="200" required></label>
+          <label><span>Artista</span><input name="artista" placeholder="Nome do artista" maxlength="200" required></label>
+        </div>
+        <label><span>Endereço da página em que o viu</span><input name="pagina" placeholder="Cole aqui o endereço (link) da página" maxlength="500" required></label>
+      </div>
+      <h2>O seu direito</h2>
+      <p>Quem é o titular e qual é a obra original.</p>
+      <div class="pet-grid">
+        <div class="pet-row">
+          <label><span>Titular dos direitos (ou quem representa)</span><input name="titular" placeholder="Nome da pessoa ou empresa" maxlength="200" required></label>
+          <label><span>Obra original</span><input name="obra" placeholder="Título e autor" maxlength="300" required></label>
+        </div>
+        <label><span>Telefone de contacto</span><input name="telefone" type="tel" placeholder="+244 9XX XXX XXX" maxlength="40" required></label>
+        <label><span>Fundamento <small>Porque é ilícito e porque o uso não é autorizado (Lei n.º 15/14, art. 51.º)</small></span><textarea name="fundamento" maxlength="4000" required></textarea></label>
+      </div>
+      <h2>Provas</h2>
+      <p>Prova de titularidade, captura de ecrã e link de descarga.</p>
+      <div class="pet-grid">
+        <label><span>Anexos <small>PDF, PNG, JPG ou WEBP · até 5 ficheiros de 10 MB</small></span><input type="file" name="f" multiple required accept="application/pdf,image/png,image/jpeg,image/webp"></label>
+        <ul class="pet-files"></ul>
+        <label class="ck"><input type="checkbox" name="ok" required><span>Declaro que as informações são verdadeiras e que sou o titular dos direitos ou o seu representante.</span></label>
+      </div>
+      <p></p><button class="btn" type="submit">Enviar petição ao Tribunal</button>
+      <p id="pet-msg" role="status"></p>
+    </form>
 
     <h2>4. Como tratamos o pedido (art. 44.º do Decreto Presidencial n.º 202/11)</h2>
     <ol>
@@ -113,6 +171,64 @@
       if (ano) ano.textContent = d.getFullYear();
     })();
   </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+  var form = document.getElementById("pet-form"), login = document.getElementById("pet-login"), msg = document.getElementById("pet-msg");
+  if (!form || !window.supabase) { if (login) login.hidden = false; return; }
+  var sb = window.supabase.createClient(
+    "https://pfjrexzznjvkryllimyu.supabase.co",
+    "sb_publishable_39mWHJHBVsVxfl9g-1vV0w_-92QDqgK",
+    { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } }
+  );
+  var uid = null;
+  function say(t, c) { msg.textContent = t || ""; msg.className = c || ""; }
+  function show() { form.hidden = !uid; login.hidden = !!uid; }
+  function err(x) {
+    var m = String((x && x.message) || x || "");
+    return /aio_trib|tribunal|schema cache|does not exist/i.test(m) ? "O Tribunal ainda não está disponível. Tente mais tarde." : (m || "Não foi possível concluir.");
+  }
+  sb.auth.getSession().then(function (r) { uid = r.data && r.data.session ? r.data.session.user.id : null; show(); }, function () { uid = null; show(); });
+  sb.auth.onAuthStateChange(function (_e, s) { uid = s && s.user ? s.user.id : null; show(); });
+  form.f.addEventListener("change", function () {
+    var ul = form.querySelector(".pet-files");
+    ul.innerHTML = "";
+    [].forEach.call(form.f.files, function (f) { var li = document.createElement("li"); li.textContent = f.name; ul.appendChild(li); });
+  });
+  async function upload(files) {
+    var out = []; files = [].slice.call(files || []);
+    if (!files.length) throw new Error("Junte pelo menos um anexo.");
+    if (files.length > 5) throw new Error("Máximo de 5 anexos.");
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      if (f.size > 10485760) throw new Error("“" + f.name + "” passa de 10 MB.");
+      if (!/^(application\/pdf|image\/(png|jpeg|webp))$/.test(f.type)) throw new Error("“" + f.name + "”: só PDF, PNG, JPG ou WEBP.");
+      var p = uid + "/" + Date.now() + "-" + i + "-" + f.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w.\-]+/g, "_");
+      var r = await sb.storage.from("tribunal").upload(p, f, { contentType: f.type });
+      if (r.error) throw r.error;
+      out.push(p);
+    }
+    return out;
+  }
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (!uid) { show(); return; }
+    var d = new FormData(form), btn = form.querySelector("button[type=submit]");
+    btn.disabled = true; say("A enviar…");
+    try {
+      var an = await upload(form.f.files);
+      var r = await sb.rpc("aio_trib_peticao", {
+        p_tipo: d.get("tipo"), p_titulo: d.get("titulo"), p_artista: d.get("artista"), p_seccao: d.get("seccao"),
+        p_pagina: d.get("pagina"), p_titular: d.get("titular"), p_obra: d.get("obra"), p_telefone: d.get("telefone"),
+        p_fundamento: d.get("fundamento"), p_anexos: an
+      });
+      if (r.error) throw r.error;
+      say("Petição enviada ao Tribunal. A abrir os seus processos…", "ok");
+      setTimeout(function () { location.href = "index.html#tribunal"; }, 1200);
+    } catch (x) { say(err(x), "err"); btn.disabled = false; }
+  });
+})();
+</script>
 <script id="anti-copia">
 (function(){
 var y=new Date().getFullYear();["sfYear","ano-atual"].forEach(function(i){var e=document.getElementById(i);if(e)e.textContent=y});
