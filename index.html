@@ -881,8 +881,14 @@ function avOf(u){if(!u)return"";if(u.img&&canPhoto(u))return u.img;var k=(typeof
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".avp");if(!b)return;var w=b.closest(".avpick");w.querySelectorAll(".avp").forEach(function(x){x.classList.remove("on")});b.classList.add("on");w.querySelector("[name=av]").value=b.getAttribute("data-av");w.querySelector("[name=avc]").value="1"});
 function cu(){return ACC.filter(function(a){return a.e===ME})[0]||null}
 var av=document.getElementById("av"),um=document.getElementById("um");
+var AVMAP={};
+function avName(i){return "avatar-"+(i+1)}
+function avIdx(u){return (typeof u.av==="number"&&u.av>=0&&u.av<AVS.length)?u.av:avHash(u.e||u.u||u.n)%AVD}
+function avUrl(p){p=String(p||"");var m=p.match(/^avatar-(\d+)$/);if(m)return AVS[+m[1]-1]||"";if(/^(https?:|data:)/i.test(p))return p;try{return window.aioSupabase.storage.from("avatars").getPublicUrl(p).data.publicUrl}catch(e){return ""}}
+async function loadAvMap(){try{var r=await window.aioSupabase.from("profiles").select("id,avatar_path");if(r.error||!r.data)return;var ch=false;r.data.forEach(function(x){var v=x.avatar_path||"";if(AVMAP[x.id]!==v){AVMAP[x.id]=v;ch=true}});if(ch&&!document.querySelector("#vm .vm")){try{render()}catch(e){}}}catch(e){}}
+async function pushMyAvatar(force){var u=cu();if(!u||!u.supabase_id||!window.aioSupabase)return;try{var want;if(u.img&&canPhoto(u)){if(/^data:image\//i.test(u.img)){if(u.avp&&!force)want=u.avp;else{var blob=await fetch(u.img).then(function(r){return r.blob()}),ext=(blob.type.split("/")[1]||"jpeg").replace(/[^a-z0-9]/gi,"").toLowerCase()||"jpeg",path=u.supabase_id+"/perfil-"+Date.now()+"."+ext,up=await window.aioSupabase.storage.from("avatars").upload(path,blob,{contentType:blob.type||"image/jpeg",cacheControl:"31536000"});if(up.error)throw up.error;u.avp=path;want=path;sv()}}else want=u.img}else want=avName(avIdx(u));if(AVMAP[u.supabase_id]===want)return;var r2=await window.aioSupabase.from("profiles").update({avatar_path:want}).eq("id",u.supabase_id);if(!r2.error)AVMAP[u.supabase_id]=want}catch(e){}}
 function syncMyArtistAv(u){try{var ar=artistOfAcc(u);if(!ar)return;var x=avOf(u);if(x&&ar.img!==x){ar.img=x;dataSv()}}catch(e){}}
-function paintAv(){var u=cu();syncMyArtistAv(u);try{loadFollows()}catch(e){}av.style.backgroundImage=u?"url("+avOf(u)+")":"";av.setAttribute("aria-label",u?"Conta de "+u.n:(fcu()?"Conta de "+fcu().n:"Entrar"));try{renderNt()}catch(x){}try{ensureGate()}catch(x){}}
+function paintAv(){var u=cu();syncMyArtistAv(u);if(!window._avA){window._avA=1;loadAvMap()}if(u&&u.supabase_id&&!window._avB){window._avB=1;loadAvMap().then(function(){return pushMyAvatar()})}try{loadFollows()}catch(e){}av.style.backgroundImage=u?"url("+avOf(u)+")":"";av.setAttribute("aria-label",u?"Conta de "+u.n:(fcu()?"Conta de "+fcu().n:"Entrar"));try{renderNt()}catch(x){}try{ensureGate()}catch(x){}}
 function umClose(){um.classList.remove("on");av.setAttribute("aria-expanded","false")}
 async function hp(s){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("aio:"+s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
 function modal(html){var el=document.getElementById("vm");if(!el){el=document.createElement("div");el.id="vm";el.className="vm-back";document.body.appendChild(el);document.documentElement.style.overflow="hidden"}el.innerHTML='<div class="vm fm" role="dialog" aria-modal="true"><button class="vm-x" aria-label="Fechar">✕</button>'+html+'</div>';var f=el.querySelector("input");if(f)f.focus()}
@@ -931,7 +937,7 @@ document.addEventListener("submit",async function(e){var f=e.target,er=document.
   var nn=String(d2.get("n")).trim(),bb2=String(d2.get("b")||"").trim(),fi=(function(el){return el&&canPhoto(u)?el.files[0]:null})(f.querySelector("[name=img]"));
   if(u.supabase_id){try{var pr=await window.aioSupabase.from("profiles").update({display_name:nn,username:un2,bio:bb2}).eq("id",u.supabase_id);if(pr.error){er.textContent=pr.error.code==="23505"?"Esse nome de utilizador já existe.":"Não foi possível guardar o perfil: "+(netErr(pr.error)?OFFMSG:pr.error.message);return}}catch(x){er.textContent=OFFMSG;return}}
   u.n=nn;u.u=un2;u.b=bb2;if(String(d2.get("avc"))==="1"){var av2=parseInt(d2.get("av"),10);if(av2>=0&&av2<AVS.length){u.av=av2;if(!fi)u.img=""}}
-  function fin(){try{var ar=artistOfAcc(u);if(ar&&((u.img&&canPhoto(u))||typeof u.av==="number")){ar.img=avOf(u);dataSv()}}catch(x){}sv();vmClose();paintAv();render();showToast("Perfil guardado.")}
+  function fin(){try{var ar=artistOfAcc(u);if(ar&&((u.img&&canPhoto(u))||typeof u.av==="number")){ar.img=avOf(u);dataSv()}}catch(x){}sv();pushMyAvatar(true);vmClose();paintAv();render();showToast("Perfil guardado.")}
   var photoUrl=String(d2.get("imgUrl")||"").trim();if(fi||photoUrl)compactImage(fi,photoUrl,true).then(function(img){if(img)u.img=img;fin()}).catch(function(x){if(photoUrl&&x.cors){u.img=photoUrl;fin();showToast("A foto foi guardada por link externo; não pôde ser compactada.")}else er.textContent=x.message||"Não foi possível processar a foto."});else fin()}});
 paintAv();
 function roleOf(u){if(isAdm(u))return"admin";var f=fcu();if((f&&f.e===u.e)||u.role==="employee")return"staff";if(u.role==="artist")return"artist";return"user"}
@@ -960,7 +966,7 @@ function profilePage(){var u=cu();if(!u)return '<section class="ph"><div><h1>Ent
  function tb(id,l){return '<button class="ptab'+(ptab===id?' on':'')+'" data-t="'+id+'">'+l+'</button>'}
  return profileCard(u,me.length,ig.length)+'<div class="ptabs">'+tb("pub","Publicações")+(art?tb("mus","As minhas músicas"):"")+tb("fer","Seguidores")+tb("ing","A seguir")+'</div>'+body}
 function accOfArtist(a){if(!a)return null;return ACC.filter(function(z){return (a.uid&&z.supabase_id===a.uid)||(a.em&&z.e&&String(z.e).toLowerCase()===String(a.em).toLowerCase())})[0]||null}
-function artistAv(a){var u=accOfArtist(a);if(u)return avOf(u);if(a&&a.img)return a.img;if(a&&a.em)return avOf({e:String(a.em).toLowerCase(),u:"",n:""});return ""}
+function artistAv(a){if(a&&a.uid&&AVMAP[a.uid]){var nu=avUrl(AVMAP[a.uid]);if(nu)return nu}var u=accOfArtist(a);if(u)return avOf(u);if(a&&a.img)return a.img;if(a&&a.em)return avOf({e:String(a.em).toLowerCase(),u:"",n:""});return ""}
 function artistOfAcc(u){if(!u)return null;return ARTISTS.filter(function(a){return (a.uid&&u.supabase_id===a.uid)||(a.em&&u.e&&String(u.e).toLowerCase()===String(a.em).toLowerCase())})[0]||null}
 function rankings(){var A=ARTISTS.slice(0,5),S=T.filter(function(t){return !t.pend}).slice(0,5);
  if(!A.length&&!S.length)return '<p class="empty">Ainda não há dados para os rankings.</p>';
