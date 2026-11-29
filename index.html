@@ -1916,7 +1916,7 @@ var uid=null,adm=false,cases=[],has=false,loadErr='',cur=null;
 var $=function(s){return document.querySelector(s)};
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function toast(m){var t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},3400)}
-function err(x){var m=String((x&&x.message)||x||'');return /aio_trib_encerrar|historico/i.test(m)?'Executa o ficheiro 31-tribunal-encerrar.sql no Supabase.':/aio_trib|tribunal|schema cache|does not exist/i.test(m)?'Executa o ficheiro 30-tribunal.sql no Supabase.':(m||'Não foi possível concluir.')}
+function err(x){var m=String((x&&x.message)||x||'');return /aio_trib_encerrar|historico/i.test(m)?'Executa o ficheiro TRIBUNAL-INSTALAR-TUDO.sql no Supabase.':/aio_trib|tribunal|schema cache|does not exist|bucket/i.test(m)?'Executa o ficheiro TRIBUNAL-INSTALAR-TUDO.sql no Supabase.':(m||'Não foi possível concluir.')}
 var EST={aberto:'Aberto',convocado:'Requerido convocado',decidido:'Encerrado'},PAP={requerente:'Requerente',requerido:'Requerido',juiz:'Juiz'},TIP={peticao:'Petição',convocacao:'Convocação',pergunta:'Pergunta do juiz',resposta:'Resposta',decisao:'Decisão'};
 function myRole(c){return c.requerente_id===uid?'Requerente':c.requerido_id===uid?'Requerido':'Juiz'}
 function dt(s){return new Date(s).toLocaleString('pt-AO',{dateStyle:'short',timeStyle:'short'})}
