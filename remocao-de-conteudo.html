@@ -204,10 +204,13 @@
   var uid = null;
   function say(t, c) { msg.textContent = t || ""; msg.className = c || ""; }
   function show() { form.hidden = !uid; login.hidden = !!uid; }
+  var step = "";
+  function raw(x) { try { return String((x && (x.message || x.error_description || x.error)) || x || "") + (x && x.code ? " [código " + x.code + "]" : "") + (x && x.hint ? " Dica: " + x.hint : ""); } catch (e) { return ""; } }
   function err(x) {
-    var m = String((x && x.message) || x || "");
-    if (/aio_trib|tribunal|schema cache|does not exist|bucket/i.test(m)) { try { console.error("Tribunal:", x); } catch (e) {} return "O Tribunal ainda não está instalado no servidor. O administrador tem de executar o ficheiro TRIBUNAL-INSTALAR-TUDO.sql no Supabase."; }
-    return m || "Não foi possível concluir.";
+    var m = raw(x);
+    try { console.error("Tribunal (" + step + "):", x); } catch (e) {}
+    var lead = /Could not find the function|schema cache/i.test(m) ? "O Tribunal ainda não está instalado no servidor (ou a cache ainda não atualizou: espere 1 minuto e tente de novo). " : "Não foi possível enviar a petição. ";
+    return lead + "Detalhe (" + step + "): " + (m || "sem mensagem");
   }
   sb.auth.getSession().then(function (r) { uid = r.data && r.data.session ? r.data.session.user.id : null; show(); }, function () { uid = null; show(); });
   sb.auth.onAuthStateChange(function (_e, s) { uid = s && s.user ? s.user.id : null; show(); });
@@ -237,7 +240,9 @@
     var d = new FormData(form), btn = form.querySelector("button[type=submit]");
     btn.disabled = true; say("A enviar…");
     try {
+      step = "enviar ficheiros";
       var an = await upload(form.f.files);
+      step = "registar petição";
       var r = await sb.rpc("aio_trib_peticao", {
         p_tipo: d.get("tipo"), p_titulo: d.get("titulo"), p_artista: d.get("artista"), p_seccao: d.get("seccao"),
         p_pagina: d.get("pagina"), p_titular: d.get("titular"), p_obra: d.get("obra"), p_telefone: d.get("telefone"),
